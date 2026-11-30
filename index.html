@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>工程三階表單半自動生成系統 V16</title>
+  <title>工程三階表單半自動生成系統 V18</title>
   <style>
     * { box-sizing: border-box; font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 0; background-color: #e2e8f0; color: #0f172a; font-size: 14px; }
@@ -47,6 +47,8 @@
     .btn-outline:hover { background: #f1f5f9; border-color: #94a3b8; }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
+    .btn-danger-solid { background: #dc2626; color: #fff; }
+    .btn-danger-solid:hover { background: #b91c1c; }
     .btn-success { background: #059669; color: #fff; }
     .btn-success:hover { background: #047857; }
     .btn-purple { background: #4f46e5; color: #fff; }
@@ -134,12 +136,16 @@
     .input-error { border: 2px solid #eab308 !important; background-color: #fef08a !important; box-shadow: 0 0 0 2px rgba(234,179,8,0.25) !important; }
     .err-msg { color: #a16207; background: #fef08a; border: 1px solid #eab308; padding: 1px 4px; border-radius: 3px; font-size: 0.74rem; font-weight: 700; display: inline-block; margin-top: 2px; }
 
-    .safety-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-    .safety-item { display: flex; flex-direction: column; gap: 3px; background: #fff5f5; padding: 6px 7px; border-radius: 6px; border: 1px solid #fca5a5; }
+    /* 右側安衛表單索引庫 */
+    .safety-header-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; }
+    .safety-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .safety-item { display: flex; flex-direction: column; gap: 3px; background: #fff5f5; padding: 6px 8px; border-radius: 6px; border: 1px solid #fca5a5; }
     .safety-item.selected-safety { background: #fee2e2; border-color: #f87171; }
     .safety-item-row { display: flex; align-items: center; gap: 6px; }
     .safety-item-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #dc2626; flex-shrink: 0; }
-    .safety-item input[type="text"] { font-size: 0.82rem; font-weight: 700; color: #991b1b; padding: 4px 6px; border: 1px solid #fecaca; background: #fff; }
+    .safety-name-display { flex: 1; font-size: 0.84rem; font-weight: 700; color: #991b1b; cursor: help; line-height: 1.3; word-break: break-word; }
+    .safety-edit-inputs { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .safety-edit-inputs input[type="text"] { font-size: 0.8rem; padding: 3px 6px; }
 
     .paper-preview-wrapper { background: #cbd5e1; padding: 20px; border-radius: 8px; overflow-x: auto; display: flex; justify-content: center; }
     .paper-a4-portrait { background: #fff; width: 794px; min-height: 1123px; padding: 34px 40px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); color: #000; position: relative; }
@@ -154,10 +160,21 @@
     .btn-step { width: 24px; height: 24px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 4px; cursor: pointer; font-weight: bold; }
     .step-value { font-size: 0.85rem; font-weight: 700; min-width: 36px; text-align: center; }
 
+    /* 彈窗與安衛表單清單表格 */
     .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; justify-content: center; align-items: center; z-index: 1000; }
     .modal-box { background: #fff; border-radius: 10px; width: 740px; max-width: 95%; padding: 22px 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+    .modal-box-wide { width: 920px; max-height: 88vh; display: flex; flex-direction: column; }
     .modal-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
     .paste-editable { width: 100%; height: 220px; padding: 12px; border: 2px dashed #94a3b8; border-radius: 8px; font-size: 0.9rem; overflow-y: auto; margin-bottom: 14px; background: #f8fafc; outline: none; }
+
+    .catalog-search-row { margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+    .catalog-search-row input[type="text"] { flex: 1; }
+    .catalog-scroll-wrap { flex: 1; overflow-y: auto; border: 1.5px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; max-height: 55vh; }
+    table.catalog-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.catalog-table thead th { position: sticky; top: 0; background: #f1f5f9; border-bottom: 1.5px solid #94a3b8; padding: 8px 10px; text-align: left; font-weight: 700; z-index: 5; }
+    table.catalog-table td { border-bottom: 1px solid #e2e8f0; padding: 7px 10px; vertical-align: middle; }
+    table.catalog-table tr:hover td { background: #f8fafc; }
+    table.catalog-table tr.row-checked td { background: #fef2f2; }
 
     .toast-fixed { position: fixed; bottom: 20px; right: 24px; background: #0f172a; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; box-shadow: 0 8px 20px rgba(0,0,0,0.25); display: none; z-index: 2000; }
   </style>
@@ -272,33 +289,35 @@
           </div>
           <div class="form-field">
             <label>1. 抽查標準表編號與名稱 (頁籤 1)：</label>
-            <input type="text" id="stdTitleInput" value="表 7-2-1 測量施工抽查標準" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
+            <input type="text" id="stdTitleInput" value="表02421-A隧道開挖先撐管冪輔助工法施工抽查標準" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
             <span id="err_stdTitle" class="err-msg" style="display:none;">⚠ 請填入抽查標準表標題與編號</span>
           </div>
           <div class="form-field">
             <label>2. 施工抽查表編號與名稱 (頁籤 2 & 管理紀錄 & 流程圖)：</label>
-            <input type="text" id="chkFormTitleInput" value="表 7-3-1 測量施工抽查表" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
+            <input type="text" id="chkFormTitleInput" value="表02421-A隧道開挖先撐管冪輔助工法施工抽查紀錄表" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
             <span id="err_chkTitle" class="err-msg" style="display:none;">⚠ 請填入施工抽查表編號與名稱</span>
           </div>
           <div class="form-field" style="margin-bottom:4px;">
             <label>3. 施工流程圖標題 (頁籤 3 頂部)：</label>
-            <input type="text" id="flowTitleInput" value="測量施工抽查流程圖" placeholder="例如：測量施工抽查流程圖" oninput="syncGlobalConfig()">
+            <input type="text" id="flowTitleInput" value="隧道開挖先撐管冪輔助工法施工抽查程序" placeholder="例如：隧道開挖先撐管冪輔助工法施工抽查程序" oninput="syncGlobalConfig()">
             <span id="err_flowTitle" class="err-msg" style="display:none;">⚠ 請填入施工流程圖標題</span>
           </div>
         </div>
 
         <div class="card card-green">
           <div class="card-title" style="color:#15803d;">
-            <span><b style="color:#CC0000;">※</b> 安衛表單索引庫 (左側勾選引用)</span>
+            <div class="safety-header-row">
+              <span><b style="color:#CC0000;">※</b> 安衛表單索引庫</span>
+              <button class="btn btn-danger-solid btn-xs" onclick="openSafetyCatalogModal()" title="開啟安衛表單清單庫視窗，複選本工程會用到的表單">安衛表單清單庫</button>
+            </div>
           </div>
           <p style="font-size:0.78rem; color:#475569; margin-top:0; margin-bottom:8px;">
-            放入全部安衛表單（可補上計畫編號）。<b>勾選左側方塊</b>即認定引用該表單，抽查表單底部與流程圖將同步顯示已勾選表單：
+            點右側紅色「安衛表單清單庫」帶入表單，<b>勾選左側方塊</b>即引用（滑鼠移上可看表單編號）；需改字請點「編輯」解鎖：
           </p>
-          <div class="safety-list" id="safetyFormsListContainer"></div>
-          <div style="display:flex; flex-direction:column; gap:6px;">
-            <input type="text" id="newSafetyFormInput" placeholder="輸入新增安衛表編號+名稱">
-            <button class="btn btn-success" style="justify-content:center;" onclick="addSafetyForm()">＋ 新增安衛表單</button>
+          <div id="noSafetyCheckedAlert" class="err-msg" style="display:none; width:100%; margin-bottom:8px; padding:5px 8px;">
+            ⚠ 尚未勾選任何安衛表單，請勾選需引用的表單或自「安衛表單清單庫」帶入
           </div>
+          <div class="safety-list" id="safetyFormsListContainer"></div>
         </div>
       </div>
 
@@ -434,13 +453,51 @@
 
 </div>
 
+<!-- 安衛表單清單庫彈窗 (核取方塊 / 表單名稱 / 表單編號 / 備註) -->
+<div class="modal-overlay" id="safetyCatalogModal">
+  <div class="modal-box modal-box-wide">
+    <div class="modal-title">📚 安衛表單清單庫</div>
+    <p style="font-size:0.85rem; color:#475569; margin-top:0; margin-bottom:10px;">
+      請勾選本工程會用到的安衛表單，輸入關鍵字後按 <b>Enter</b> 或點 <b>「搜尋」</b> 篩選；按「確定」帶入索引庫後，再於索引庫勾選引用。
+    </p>
+
+    <div class="catalog-search-row">
+      <input type="text" id="catalogSearchInput" placeholder="輸入表單名稱、表單編號或備註，按 Enter 或點「搜尋」篩選..." onkeydown="onCatalogSearchKeydown(event)">
+      <button class="btn btn-primary" onclick="executeCatalogSearch()">🔍 搜尋</button>
+      <button class="btn btn-outline" onclick="clearCatalogSearch()">清除</button>
+    </div>
+
+    <div class="catalog-scroll-wrap">
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th style="width:52px; text-align:center;">選取</th>
+            <th>表單名稱</th>
+            <th style="width:165px;">表單編號</th>
+            <th style="width:130px;">備註</th>
+          </tr>
+        </thead>
+        <tbody id="safetyCatalogTbody"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="catalogSelectedCountText" style="font-size:0.86rem; font-weight:700; color:#1e40af;">已勾選 0 張表單</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="closeSafetyCatalogModal()">取消</button>
+        <button class="btn btn-primary" onclick="confirmSafetyCatalogSelection()">確定帶入索引庫</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 智慧貼上 Word 標準表彈窗 -->
 <div class="modal-overlay" id="pasteModal">
   <div class="modal-box">
     <div class="modal-title">📋 智慧貼上 Word「抽查標準表」自動解析匯入</div>
     <p style="font-size:0.86rem; color:#475569; margin-top:0; line-height:1.5;">
       請在 Word 選取整張「抽查標準表」按 <code>Ctrl+C</code>，點擊下方虛線框按 <code>Ctrl+V</code> 貼上。<br>
-      ✨ <b>智慧歸位與防呆提醒</b>：系統會自動跳過重複表頭、依欄位名稱精準對應，將 <b style="color:#0033CC;">★</b> 歸位至「管理項目(A)」、<b style="color:#CC0000;">※</b> 歸位至「施工工項」，並在施工後最下方一律帶入預設管理標準「※清理 / ★環境 / 廢棄物搬離現場並清理乾淨 / 目視 / 每處」（不需要可自行刪除），同時<b>自動清空右上角 3 個表單標題（亮起黃框提醒輸入新編號與名稱）</b>，保留安衛表單索引庫！
+      ✨ <b>智慧歸位與防呆提醒</b>：系統會自動跳過重複表頭、依欄位名稱精準對應，將 <b style="color:#0033CC;">★</b> 歸位至「管理項目(A)」、<b style="color:#CC0000;">※</b> 歸位至「施工工項」，並在施工後最下方一律帶入預設管理標準「※清理 / ★環境 / 廢棄物搬離現場並清理乾淨 / 目視 / 每處」（不需要可自行刪除），同時<b>自動清空右上角 3 個表單標題（亮起黃框提醒輸入新編號與名稱）</b>，並完整保留目前已帶入與勾選的安衛表單！
     </p>
     <div id="pasteEditableArea" class="paste-editable" contenteditable="true"></div>
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -456,7 +513,56 @@
 <div id="toastBox" class="toast-fixed"></div>
 
 <script>
-  const STORAGE_KEY = 'THREE_TIER_FORM_SYSTEM_V16_STATE';
+  const STORAGE_KEY = 'THREE_TIER_FORM_SYSTEM_V18_STATE';
+
+  // 內建安衛表單清單（來源：安衛表單清單.pdf 共 45 筆）
+  const SAFETY_FORM_CATALOG = [
+    { seq: 1, name: '安全衛生業務抽查紀錄表', code: '表01523-101', note: '' },
+    { seq: 2, name: '事件(故)與災害調查表', code: '表01523-102', note: '' },
+    { seq: 3, name: '勞工傷亡職業災害通報單', code: '表01523-103', note: '' },
+    { seq: 4, name: '一般施工安全衛生抽查紀錄表', code: '表01523-G01', note: '' },
+    { seq: 5, name: '有立即發生危險之虞安全抽查紀錄表', code: '表01523-G02', note: '' },
+    { seq: 6, name: '安全衛生缺失改善通知紀錄表', code: '表01523-G03А', note: '' },
+    { seq: 7, name: '缺失改善照片紀錄表', code: '表01523-G03B', note: '' },
+    { seq: 8, name: '鋼筋工程施工安全衛生抽查紀錄表', code: '表01523-G04', note: '' },
+    { seq: 9, name: '模板工程施工安全衛生抽查紀錄表', code: '表01523-G05', note: '' },
+    { seq: 10, name: '混凝土工程施工安全衛生抽查紀錄表', code: '表01523-G06', note: '' },
+    { seq: 11, name: '環境保護抽查紀錄表', code: '表01572-G07', note: '' },
+    { seq: 12, name: '瀝青混凝土施工安全衛生抽查紀錄表', code: '表01523-W01', note: '' },
+    { seq: 13, name: '水泥混凝土路面施工安全衛生抽查紀錄表', code: '表01523-W02', note: '' },
+    { seq: 14, name: '便橋、構台工程施工安全衛生抽查紀錄表', code: '表01523-W03', note: '' },
+    { seq: 15, name: 'H型鋼樁工程施工安全衛生抽查紀錄表', code: '表01523-W04', note: '' },
+    { seq: 16, name: '鋼軌樁工程施工安全衛生抽查紀錄表', code: '表01523-W05', note: '' },
+    { seq: 17, name: '鋼板樁工程施工安全衛生抽查紀錄表', code: '表01523-W06', note: '' },
+    { seq: 18, name: '就地支撐、臨時支撐架工程施工安全衛生抽查紀錄表', code: '表01523-W07', note: '' },
+    { seq: 19, name: '預力地錨工程施工安全衛生抽查紀錄表', code: '表01523-W08', note: '' },
+    { seq: 20, name: '預壘樁工程施工安全衛生抽查紀錄表', code: '表01523-W09', note: '' },
+    { seq: 21, name: '噴凝土護坡工程施工安全衛生抽查紀錄表', code: '表01523-W10', note: '' },
+    { seq: 22, name: '反循環基樁工程施工安全衛生抽查紀錄表', code: '表01523-W11', note: '' },
+    { seq: 23, name: '全套管基樁工程施工安全衛生抽查紀錄表', code: '表01523-W12', note: '' },
+    { seq: 24, name: '連續壁工程施工安全衛生抽查紀錄表', code: '表01523-W13', note: '' },
+    { seq: 25, name: '擋土牆工程施工安全衛生抽查紀錄表', code: '表01523-W14', note: '' },
+    { seq: 26, name: '井式基礎工程施工安全衛生抽查紀錄表', code: '表01523-W15', note: '' },
+    { seq: 27, name: '基礎工程施工安全衛生抽查紀錄表', code: '表01523-W16', note: '' },
+    { seq: 28, name: '墩柱工程施工安全衛生抽查紀錄表', code: '表01523-W17', note: '' },
+    { seq: 29, name: '盤式支承工程施工安全衛生抽查紀錄表', code: '表01523-W18', note: '' },
+    { seq: 30, name: '逐跨場撐工程施工安全衛生抽查紀錄表', code: '表01523-W19', note: '' },
+    { seq: 31, name: '支撐先進工程施工安全衛生抽查紀錄表', code: '表01523-W20', note: '' },
+    { seq: 32, name: '柱頭版(塊)工程安全衛生抽查紀錄表', code: '表01523-W21', note: '' },
+    { seq: 33, name: '場鑄懸臂節塊工程施工安全衛生抽查紀錄表', code: '表01523-W22', note: '' },
+    { seq: 34, name: '後拉法預力混凝土梁工程施工安全衛生抽查紀錄表', code: '表01523-W23', note: '' },
+    { seq: 35, name: '襯墊及濾布工程施工安全衛生抽查紀錄表', code: '表01523-W24', note: '海事工程' },
+    { seq: 36, name: '卵塊石拋放及整平整坡工程施工安全衛生抽查紀錄表', code: '表01523-W25', note: '海事工程' },
+    { seq: 37, name: '沉箱製作及出塢儲存工程施工安全衛生抽查紀錄表', code: '表01523-W26', note: '海事工程' },
+    { seq: 38, name: '沉箱拖放定位工程施工安全衛生抽查紀錄表', code: '表01523-W27', note: '海事工程' },
+    { seq: 39, name: '港灣用預鑄混凝土塊吊排工程施工安全衛生抽查紀錄表', code: '表01523-W28', note: '海事工程' },
+    { seq: 40, name: '水下工程施工安全衛生抽查紀錄表', code: '表01523-W29', note: '海事工程' },
+    { seq: 41, name: '海纜佈放埋設工程施工安全衛生抽查紀錄表', code: '表01523-W30', note: '海事工程' },
+    { seq: 42, name: '海事工程施工安全衛生抽查紀錄表', code: '表01523-W31', note: '海事工程' },
+    { seq: 43, name: '隧道工程施工安全衛生抽查紀錄表', code: '表01523-W32', note: '隧道工程' },
+    { seq: 44, name: '鑽炸法隧道開挖工程施工安全衛生抽查紀錄表', code: '表01523-W33', note: '隧道工程' },
+    { seq: 45, name: '灌漿錨筋工程施工安全衛生抽查紀錄表', code: '表01523-W34', note: '隧道工程' }
+  ];
 
   const A4_PAGE_W_PT = 595;
   const A4_PAGE_H_PT = 842;
@@ -471,6 +577,8 @@
   const HEADER_TITLE_OFFSET = 28;
 
   let safetyForms = [];
+  let tempCatalogSelectedSet = new Set();
+  let activeCatalogKeyword = '';
   let phaseMainFormChecked = { pre: false, mid: true, post: true };
   let appData = [];
 
@@ -574,12 +682,16 @@
     };
   }
 
-  function getCheckedSafetyFormNames() {
-    const anySafetyChecked = appData.some(f => !!f.isSafetyPoint);
-    if (!anySafetyChecked) return [];
+  // 取得索引庫中已被勾選引用的表單，輸出為「表單編號 + 表單名稱」
+  function getCheckedSafetyFormCodeAndNames() {
     return safetyForms
-      .filter(sf => !!sf.selected && (sf.name || '').trim())
-      .map(sf => sf.name.trim());
+      .filter(sf => !!sf.selected && ((sf.name || '').trim() || (sf.code || '').trim()))
+      .map(sf => {
+        const n = (sf.name || '').trim();
+        const c = (sf.code || '').trim();
+        if (c && n) return `${c} ${n}`;
+        return c || n;
+      });
   }
 
   function composeRecordText(phaseKey, cr) {
@@ -598,19 +710,17 @@
     return parts.join('/');
   }
 
-  // ==================== 預設範例與狀態存取 ====================
+  // ==================== 預設範例（隧道開挖先撐管冪輔助工程） ====================
   function loadSampleData() {
     safetyForms = [
-      { id: 'sf1', name: '一般作業停留點安全檢核表', selected: true },
-      { id: 'sf2', name: '局限空間作業安全抽查紀錄表', selected: false },
-      { id: 'sf3', name: '工地環境保護檢查記錄表', selected: false },
-      { id: 'sf4', name: '立即發生危險作業抽查表', selected: false }
+      { id: 'cat_4', name: '一般施工安全衛生抽查紀錄表', code: '表01523-G01', selected: true, isEditing: false },
+      { id: 'cat_43', name: '隧道工程施工安全衛生抽查紀錄表', code: '表01523-W32', selected: false, isEditing: false }
     ];
     phaseMainFormChecked = { pre: false, mid: true, post: true };
 
-    document.getElementById('stdTitleInput').value = '表 7-2-1 測量施工抽查標準';
-    document.getElementById('chkFormTitleInput').value = '表 7-3-1 測量施工抽查表';
-    document.getElementById('flowTitleInput').value = '測量施工抽查流程圖';
+    document.getElementById('stdTitleInput').value = '表02421-A隧道開挖先撐管冪輔助工法施工抽查標準';
+    document.getElementById('chkFormTitleInput').value = '表02421-A隧道開挖先撐管冪輔助工法施工抽查紀錄表';
+    document.getElementById('flowTitleInput').value = '隧道開挖先撐管冪輔助工法施工抽查程序';
     document.getElementById('chkPlanHeader').value = '台灣世曦工程顧問股份有限公司';
     document.getElementById('chkShowIsoCode').checked = true;
     document.getElementById('chkDocCode').value = 'QP-11103B-05-01';
@@ -623,35 +733,64 @@
 
     appData = [
       {
-        id: 'fl_1', phase: 'pre', flowName: '校核文件及儀器', isSafetyPoint: false,
+        id: 'fl_pre_1', phase: 'pre', flowName: '施工前準備工作', isSafetyPoint: true,
         mgmtItems: [
           {
-            id: 'mg_1', name: '測量計畫', isStopPoint: false,
+            id: 'mg_pre_1', name: '證明文件', isStopPoint: false,
             criteriaList: [
-              { id: 'cr_1', std: '依設計圖說', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核備文件', note: '' }
+              { id: 'cr_pre_1', std: '施工計畫核定紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核可文號', note: '' },
+              { id: 'cr_pre_2', std: '施工圖核定紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核可文號', note: '' },
+              { id: 'cr_pre_3', std: '壓力表及流量表校驗合格紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '校驗報告', note: '' }
             ]
           },
           {
-            id: 'mg_2', name: '測量儀器校正', isStopPoint: true,
+            id: 'mg_pre_2', name: '進場材料', isStopPoint: true,
             criteriaList: [
-              { id: 'cr_2', std: '經緯儀：垂直角指標差絕對值≦15 秒；水平角差絕對值≦15 秒', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '', note: '' }
+              { id: 'cr_pre_4', std: '合格材料(鋼管)抽驗紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '材料/設備品質抽驗紀錄表', note: '' }
             ]
           }
         ]
       },
       {
-        id: 'fl_2', phase: 'mid', flowName: '控制測量與放樣作業', isSafetyPoint: true,
+        id: 'fl_mid_1', phase: 'mid', flowName: '隧道開挖先撐管冪工程', isSafetyPoint: true,
         mgmtItems: [
           {
-            id: 'mg_3', name: '導線控制點檢測', isStopPoint: true,
+            id: 'mg_mid_1', name: '孔位放樣', isStopPoint: false,
             criteriaList: [
-              { id: 'cr_3', std: '閉合差符合契約及測量規範要求', method: '經緯儀、水準儀', freq: '每次', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_1', std: '沿開挖斷面外圈左右各佈設孔位', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_2', std: '孔位無侵入設計開挖線', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
             ]
           },
           {
-            id: 'mg_4', name: '管線中心樁與高程放樣', isStopPoint: false,
+            id: 'mg_mid_2', name: '鑽孔及鋼管', isStopPoint: false,
             criteriaList: [
-              { id: 'cr_4', std: '位置及高程誤差±10mm以內', method: '鋼捲尺、水準儀', freq: '不定期', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_3', std: '派駐具實際操作機具經驗專業工程師', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_4', std: '鋼管安裝一個輪進', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_5', std: '水灰比(W/B)≧1', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+            ]
+          },
+          {
+            id: 'mg_mid_3', name: '固結灌漿', isStopPoint: true,
+            criteriaList: [
+              { id: 'cr_mid_6', std: '施灌方向由低處往高處逐管施灌', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_7', std: '吃漿量低於5公升時，可視為施灌完成', method: '壓力表/流量紀錄', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'fl_post_1', phase: 'post', flowName: '清理及檢視', isSafetyPoint: true,
+        mgmtItems: [
+          {
+            id: 'mg_post_1', name: '鋼管封口', isStopPoint: false,
+            criteriaList: [
+              { id: 'cr_post_1', std: '鋼管活栓或閥，栓緊至無溢漿', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
+            ]
+          },
+          {
+            id: 'mg_post_2', name: '圍岩', isStopPoint: true,
+            criteriaList: [
+              { id: 'cr_post_2', std: '檢視圍岩無鬆脫', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
             ]
           }
         ]
@@ -679,7 +818,7 @@
   function saveStateToLocalStorage() {
     try {
       const stateObj = {
-        version: '16.0',
+        version: '18.0',
         savedAt: new Date().toISOString(),
         globalConfig: {
           stdTitle: document.getElementById('stdTitleInput').value,
@@ -758,7 +897,9 @@
         document.getElementById('valFont').textContent = flowSettings.fontSizePt + 'pt';
         document.getElementById('valGap').textContent = flowSettings.verticalGap + 'pt';
       }
-      safetyForms = Array.isArray(saved.safetyForms) ? saved.safetyForms.map(sf => ({ ...sf, selected: !!sf.selected })) : [];
+      safetyForms = Array.isArray(saved.safetyForms)
+        ? saved.safetyForms.map(sf => ({ ...sf, selected: !!sf.selected, isEditing: false }))
+        : [];
       appData = saved.appData;
       return true;
     } catch (e) {
@@ -767,7 +908,7 @@
   }
 
   function confirmResetSample() {
-    if (confirm('確定要重置為預設範例嗎？')) {
+    if (confirm('確定要重置為預設範例（隧道開挖先撐管冪輔助工程）嗎？')) {
       loadSampleData();
       refreshAllViews(true);
       showToast('已重置為預設範例資料！');
@@ -813,12 +954,13 @@
       errors.push('頁籤 2 已勾選顯示「ISO品質文件編號」，但尚未填寫編號內容！');
     }
 
-    if (appData.some(f => !!f.isSafetyPoint)) {
-      safetyForms.forEach(sf => {
-        if (sf.selected && (sf.name || '').trim() && !hasNumberCode(sf.name)) {
-          errors.push(`右側已勾選引用的安衛表單「${sf.name}」缺少表單編號(數字)！`);
-        }
-      });
+    const checkedSafetyCount = getCheckedSafetyFormCodeAndNames().length;
+    const noSafetyAlertEl = document.getElementById('noSafetyCheckedAlert');
+    if (noSafetyAlertEl) {
+      noSafetyAlertEl.style.display = checkedSafetyCount === 0 ? 'block' : 'none';
+    }
+    if (checkedSafetyCount === 0) {
+      errors.push('右側「安衛表單索引庫」尚未勾選任何安衛表單（請勾選需引用的表單或自「安衛表單清單庫」帶入）！');
     }
 
     appData.forEach(flow => {
@@ -847,7 +989,7 @@
     const badge = document.getElementById('navBadge');
     if (errors.length === 0) {
       banner.className = 'validation-banner val-ok';
-      banner.innerHTML = `✅ 防呆檢核通過：所有標題編號、ISO文件編號、安衛表編號與檢驗停留點頻率皆符合規範！`;
+      banner.innerHTML = `✅ 防呆檢核通過：所有標題編號、ISO文件編號、安衛表單勾選與檢驗停留點頻率皆符合規範！`;
       badge.className = 'tab-badge badge-ok';
       badge.textContent = '✓ 檢核通過';
     } else {
@@ -908,27 +1050,147 @@
     lastFocusedInput.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  // ==================== 安衛表單清單庫視窗（按 Enter 或點搜尋才篩選） ====================
+  function openSafetyCatalogModal() {
+    tempCatalogSelectedSet = new Set();
+    safetyForms.forEach(sf => {
+      const match = SAFETY_FORM_CATALOG.find(c => c.name === sf.name || c.code === sf.code || ('cat_' + c.seq) === sf.id);
+      if (match) tempCatalogSelectedSet.add(match.seq);
+    });
+    activeCatalogKeyword = '';
+    document.getElementById('catalogSearchInput').value = '';
+    document.getElementById('safetyCatalogModal').style.display = 'flex';
+    renderSafetyCatalogRows();
+  }
+
+  function closeSafetyCatalogModal() {
+    document.getElementById('safetyCatalogModal').style.display = 'none';
+  }
+
+  function onCatalogSearchKeydown(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCatalogSearch();
+    }
+  }
+
+  function executeCatalogSearch() {
+    activeCatalogKeyword = (document.getElementById('catalogSearchInput').value || '').trim().toLowerCase();
+    renderSafetyCatalogRows();
+  }
+
+  function clearCatalogSearch() {
+    document.getElementById('catalogSearchInput').value = '';
+    activeCatalogKeyword = '';
+    renderSafetyCatalogRows();
+  }
+
+  function renderSafetyCatalogRows() {
+    const scrollWrap = document.querySelector('.catalog-scroll-wrap');
+    const prevScrollTop = scrollWrap ? scrollWrap.scrollTop : 0;
+
+    const kw = activeCatalogKeyword;
+    const tbody = document.getElementById('safetyCatalogTbody');
+    tbody.innerHTML = '';
+
+    const filtered = SAFETY_FORM_CATALOG.filter(item => {
+      if (!kw) return true;
+      return (
+        item.name.toLowerCase().includes(kw) ||
+        item.code.toLowerCase().includes(kw) ||
+        item.note.toLowerCase().includes(kw) ||
+        String(item.seq).includes(kw)
+      );
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:16px;">查無符合「${escapeHtml(kw)}」的安衛表單</td></tr>`;
+    } else {
+      filtered.forEach(item => {
+        const isChecked = tempCatalogSelectedSet.has(item.seq);
+        const tr = document.createElement('tr');
+        tr.className = isChecked ? 'row-checked' : '';
+        tr.innerHTML = `
+          <td style="text-align:center;">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCatalogSeq(${item.seq}, this.checked)">
+          </td>
+          <td style="font-weight:700; color:#0f172a; cursor:pointer;" onclick="toggleCatalogSeq(${item.seq}, ${!isChecked})">${escapeHtml(item.name)}</td>
+          <td style="color:#b91c1c; font-weight:700;">${escapeHtml(item.code)}</td>
+          <td style="color:#475569;">${escapeHtml(item.note)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('catalogSelectedCountText').textContent = `已勾選 ${tempCatalogSelectedSet.size} 張表單`;
+    if (scrollWrap) scrollWrap.scrollTop = prevScrollTop;
+  }
+
+  function toggleCatalogSeq(seq, checked) {
+    if (checked) tempCatalogSelectedSet.add(seq);
+    else tempCatalogSelectedSet.delete(seq);
+    renderSafetyCatalogRows();
+  }
+
+  function confirmSafetyCatalogSelection() {
+    const chosenCatalogItems = SAFETY_FORM_CATALOG.filter(item => tempCatalogSelectedSet.has(item.seq));
+    const existingById = new Map(safetyForms.map(sf => [sf.id, sf]));
+
+    // 帶入索引庫時預設全部沒有勾選（selected: false），由使用者在索引庫自行勾選引用
+    const nextForms = chosenCatalogItems.map(item => {
+      const catId = 'cat_' + item.seq;
+      const prev = existingById.get(catId);
+      return {
+        id: catId,
+        name: prev ? prev.name : item.name,
+        code: prev ? prev.code : item.code,
+        selected: false,
+        isEditing: false
+      };
+    });
+
+    safetyForms.forEach(sf => {
+      if (!String(sf.id).startsWith('cat_')) {
+        nextForms.push({ ...sf, selected: false, isEditing: false });
+      }
+    });
+
+    safetyForms = nextForms;
+    closeSafetyCatalogModal();
+    refreshAllViews();
+    showToast(`已帶入 ${chosenCatalogItems.length} 張安衛表單至索引庫（預設未勾選，請勾選需引用的表單）！`);
+  }
+
   // ==================== 右側安衛表單索引庫 ====================
   function renderSafetyFormsManager() {
     const container = document.getElementById('safetyFormsListContainer');
     container.innerHTML = '';
     if (safetyForms.length === 0) {
-      container.innerHTML = `<div style="color:#94a3b8; font-size:0.82rem; padding:4px;">目前無安衛表單，請由下方新增</div>`;
+      container.innerHTML = `<div style="color:#94a3b8; font-size:0.82rem; padding:6px; text-align:center;">目前無表單，請點右側紅色「安衛表單清單庫」勾選帶入</div>`;
       return;
     }
-    const anySafetyChecked = appData.some(f => !!f.isSafetyPoint);
+
     safetyForms.forEach(sf => {
-      const missingCode = anySafetyChecked && sf.selected && (sf.name || '').trim() && !hasNumberCode(sf.name);
       const div = document.createElement('div');
       div.className = `safety-item ${sf.selected ? 'selected-safety' : ''}`;
+      const tooltipText = sf.code ? `表單編號：${sf.code}` : '尚未設定表單編號';
+
       div.innerHTML = `
         <div class="safety-item-row">
           <input type="checkbox" ${sf.selected ? 'checked' : ''} onchange="toggleSafetyFormSelected('${sf.id}', this.checked)" title="勾選表示引用此安衛表單">
           <b style="color:#CC0000; flex-shrink:0;">※</b>
-          <input type="text" id="sf_inp_${sf.id}" class="${missingCode ? 'input-error' : ''}" value="${escapeHtml(sf.name)}" oninput="updateSafetyFormName('${sf.id}', this.value)" title="直接修改安衛表單編號與名稱">
-          <button class="btn-danger-ghost" onclick="removeSafetyForm('${sf.id}')" title="刪除此安衛表">✕</button>
+          <span class="safety-name-display" title="${escapeHtml(tooltipText)}">${escapeHtml(sf.name || '未命名表單')}</span>
+          <button class="btn btn-outline btn-xs" onclick="toggleSafetyItemEdit('${sf.id}')" title="${sf.isEditing ? '完成編輯並鎖定' : '解鎖編輯名稱與編號'}">
+            ${sf.isEditing ? '🔓 完成' : '🔒 編輯'}
+          </button>
+          <button class="btn-danger-ghost" onclick="removeSafetyForm('${sf.id}')" title="移除此表單">✕</button>
         </div>
-        <span id="sf_err_${sf.id}" class="err-msg" style="display:${missingCode ? 'inline-block' : 'none'};">⚠ 已勾選引用，請補上表單編號(數字)</span>
+        ${sf.isEditing ? `
+          <div class="safety-edit-inputs">
+            <input type="text" value="${escapeHtml(sf.name)}" placeholder="表單名稱" oninput="updateSafetyFormField('${sf.id}', 'name', this.value)">
+            <input type="text" value="${escapeHtml(sf.code || '')}" placeholder="表單編號 (如：表01523-G01)" oninput="updateSafetyFormField('${sf.id}', 'code', this.value)">
+          </div>
+        ` : ''}
       `;
       container.appendChild(div);
     });
@@ -941,32 +1203,23 @@
     refreshAllViews();
   }
 
-  function updateSafetyFormName(sfId, newName) {
+  function toggleSafetyItemEdit(sfId) {
     const sf = safetyForms.find(s => s.id === sfId);
     if (!sf) return;
-    sf.name = newName;
-    const anySafetyChecked = appData.some(f => !!f.isSafetyPoint);
-    const missingCode = anySafetyChecked && sf.selected && newName.trim() && !hasNumberCode(newName);
-    const inp = document.getElementById('sf_inp_' + sfId);
-    const err = document.getElementById('sf_err_' + sfId);
-    if (inp) inp.classList.toggle('input-error', missingCode);
-    if (err) err.style.display = missingCode ? 'inline-block' : 'none';
+    sf.isEditing = !sf.isEditing;
+    renderSafetyFormsManager();
+    saveStateToLocalStorage();
+  }
 
+  function updateSafetyFormField(sfId, field, newVal) {
+    const sf = safetyForms.find(s => s.id === sfId);
+    if (!sf) return;
+    sf[field] = newVal;
     validateAllData();
     renderStandardPreview();
     renderChecklistPreview();
     updateDiagram();
     saveStateToLocalStorage();
-  }
-
-  function addSafetyForm() {
-    const inp = document.getElementById('newSafetyFormInput');
-    const val = inp.value.trim();
-    if (!val) return;
-    safetyForms.push({ id: 'sf_' + Date.now(), name: val, selected: true });
-    inp.value = '';
-    refreshAllViews();
-    showToast(`已新增安衛表單：${val}`);
   }
 
   function removeSafetyForm(id) {
@@ -1304,7 +1557,6 @@
     showToast(`已將工項「${moved.flowName}」移至【${getPhaseLabel(targetPhaseKey)}】`);
   }
 
-  // 跨工項 / 跨階段移動「管理項目 (A)」
   function moveMgmtItemToTarget(srcFlowId, srcMgmtId, dstFlowId, dstMgmtId = null, isBottom = true) {
     const srcFlow = appData.find(f => String(f.id) === String(srcFlowId));
     const dstFlow = appData.find(f => String(f.id) === String(dstFlowId));
@@ -1313,7 +1565,6 @@
     const srcMgmtIdx = srcFlow.mgmtItems.findIndex(m => String(m.id) === String(srcMgmtId));
     if (srcMgmtIdx === -1) return;
 
-    // 防止來源工項失去所有管理項目
     if (srcFlow.mgmtItems.length <= 1) {
       showToast('原施工工項至少需保留 1 個管理項目，無法全部移出！', true);
       return;
@@ -1321,7 +1572,6 @@
 
     const [movedMgmt] = srcFlow.mgmtItems.splice(srcMgmtIdx, 1);
 
-    // 若跨不同施工階段移動，自動依目標階段更新處置方法預設值
     if (srcFlow.phase !== dstFlow.phase) {
       movedMgmt.criteriaList.forEach(cr => {
         cr.action = getDefaultActionByPhase(dstFlow.phase);
@@ -1353,9 +1603,7 @@
       e.stopPropagation();
       el.classList.add('drag-over-box');
     });
-    el.addEventListener('dragleave', () => {
-      el.classList.remove('drag-over-box');
-    });
+    el.addEventListener('dragleave', () => el.classList.remove('drag-over-box'));
     el.addEventListener('drop', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -1401,7 +1649,6 @@
 
     cellEl.addEventListener('dragover', (e) => {
       if (!dragState.type) return;
-      // 支援管理項目拖到任何其他管理項目格，或拖到其他施工工項格
       if (dragState.type === 'flow' && type !== 'flow') return;
       e.preventDefault();
       e.stopPropagation();
@@ -1432,7 +1679,6 @@
           if (dragState.flowId === String(flowId) && dragState.mgmtId === String(mgmtId)) return;
           moveMgmtItemToTarget(dragState.flowId, dragState.mgmtId, flowId, mgmtId, isBottom);
         } else if (type === 'flow') {
-          // 拖曳管理項目直接放進目標施工工項格
           moveMgmtItemToTarget(dragState.flowId, dragState.mgmtId, flowId, null, true);
         }
       }
@@ -1798,7 +2044,7 @@
     const showDefectBottom = document.getElementById('chkShowDefectBottom').checked;
 
     const flatRows = buildFlattenedRows();
-    const usedSafetyForms = getCheckedSafetyFormNames();
+    const usedSafetyForms = getCheckedSafetyFormCodeAndNames();
 
     const isoBoxHtml = showIsoCode ? `
       <div style="width:100%; text-align:right; margin-bottom:2pt;">
@@ -1854,7 +2100,7 @@
     if (showSafetyBottom) {
       const sfText = usedSafetyForms.length > 0
         ? `（${usedSafetyForms.map(s => colorizeSymbolsHtml(s)).join('、')}）`
-        : '（一般/特定施工安全衛生抽查紀錄表）';
+        : '（表01523-G01 一般施工安全衛生抽查紀錄表）';
       safetyBottomHtml = `
         <tr>
           <td colspan="3" align="center" style="text-align:center; font-weight:bold; font-size:12pt; line-height:1.0;">
@@ -2030,7 +2276,7 @@
   function getAutoFormsData(maxCharsPerLine = 12) {
     const blueForm = document.getElementById('chkFormTitleInput').value.trim();
     const blueList = blueForm ? wrapFormLines(blueForm, maxCharsPerLine) : [];
-    const redRaw = getCheckedSafetyFormNames();
+    const redRaw = getCheckedSafetyFormCodeAndNames();
     const redList = [];
     redRaw.forEach(r => {
       wrapFormLines(r, maxCharsPerLine).forEach(w => redList.push(w));
@@ -2593,7 +2839,7 @@
               備註：<span style="color:#0033CC;">★</span> 施工檢驗停留點&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#CC0000;">※</span> 安全衛生查驗點
             </div>
             <div style="margin-bottom:4px; padding-left:1.5em; text-indent:-1.5em;">
-              1. 施工檢驗停留點應於廠商完成自主檢查，並提出施工抽查申請後辦理；於圖中未標示為施工檢驗停留點，為監造單位之不定期抽查點。
+              1. 施工檢驗停留點應於廠商完成自主檢查，並提出施工抽查申請後辦理；於圖中未標示為施工檢驗停留點，為監造單位之不定期查驗點。
             </div>
             <div style="padding-left:1.5em; text-indent:-1.5em;">
               2. 安全衛生查驗點應於廠商完成安全衛生檢查，並提出施工抽查申請後辦理；屬施工安全衛生現場一般項目者，進行一般施工安全衛生抽查，若屬施工安全衛生特定(專屬)項目者，則需進行特定項目(查驗項目內容/判定基準)施工安全衛生抽查。
@@ -2745,10 +2991,10 @@
               <b>備註：</b><span style="color:#0033CC;font-weight:bold;">★</span> <b>施工檢驗停留點</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#CC0000;font-weight:bold;">※</span> <b>安全衛生查驗點</b>
             </p>
             <p style="margin:0 0 4pt ${indentPt}pt;text-indent:-${indentPt}pt;font-family:'標楷體','DFKai-SB';font-size:${fontSizePt}pt;color:#000000;mso-line-height-rule:exactly;line-height:${geo.lineSpacingWord}pt;text-align:justify;text-justify:inter-ideograph;">
-              1. 施工檢驗停留點應於廠商完成自主檢查並提出施工抽查申請後辦理；於圖中未標示為施工檢驗停留點，為監造單位之不定期查驗點。
+              1. 施工檢驗停留點應於廠商完成自主檢查，並提出施工抽查申請後辦理；於圖中未標示為施工檢驗停留點，為監造單位之不定期查驗點。
             </p>
             <p style="margin:0 0 0 ${indentPt}pt;text-indent:-${indentPt}pt;font-family:'標楷體','DFKai-SB';font-size:${fontSizePt}pt;color:#000000;mso-line-height-rule:exactly;line-height:${geo.lineSpacingWord}pt;text-align:justify;text-justify:inter-ideograph;">
-              2. 安全衛生查驗點應於廠商完成安全衛生檢查並提出施工抽查申請後辦理；屬施工安全監造現場一般項目者，進行一般施工安全衛生抽查，若屬施工安全監造現場特定(專屬)項目者，則需進行特定項目(查驗項目內容/判定基準)施工安全衛生抽查。
+              2. 安全衛生查驗點應於廠商完成安全衛生檢查，並提出施工抽查申請後辦理；屬施工安全衛生現場一般項目者，進行一般施工安全衛生抽查，若屬施工安全衛生特定(專屬)項目者，則需進行特定項目(查驗項目內容/判定基準)施工安全衛生抽查。
             </p>
           </v:textbox>
         </v:rect>
@@ -2932,7 +3178,7 @@
       if (!flowStr || flowStr === '施工前' || flowStr === '施工中' || flowStr === '施工後') {
         flowStr = phaseKey === 'pre' ? '施工前準備工作' : (phaseKey === 'post' ? '清理及檢視' : '施工作業');
       }
-      if (!mgmtStr) mgmtStr = phaseKey === 'post' ? '環境' : '一般查驗項目';
+      if (!mgmtStr) mgmtStr = '一般查驗項目';
 
       let finalAction = actionStr;
       if (finalAction !== '不得施工' && finalAction !== '改正') {
@@ -2989,7 +3235,6 @@
       return;
     }
 
-    // 無論原本是否有清理或施工後項目，一律在施工後最下方帶入預設管理標準（不需要可自行刪除）
     newAppData.push(createDefaultPostFlow());
 
     appData = newAppData;
@@ -3001,7 +3246,7 @@
 
     closePasteModal();
     refreshAllViews(true);
-    showToast(`🎉 成功匯入 ${newAppData.length} 個工項！已於施工後最下方帶入預設管理標準並刷新全站！`);
+    showToast(`🎉 成功匯入 ${newAppData.length} 個工項！已保留安衛表單索引與勾選並刷新全站！`);
   }
 
   // ==================== 複製與下載 Word (.doc) ====================
