@@ -659,7 +659,7 @@
     return {
       id: 'fl_post_' + uid,
       phase: 'post',
-      flowName: '清理',
+      flowName: '清理及檢視',
       isSafetyPoint: true,
       mgmtItems: [
         {
@@ -757,46 +757,57 @@
           {
             id: 'mg_mid_1', name: '孔位放樣', isStopPoint: false,
             criteriaList: [
-              { id: 'cr_mid_1', std: '沿開挖斷面外圈左右各佈設孔位', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_2', std: '孔位無侵入設計開挖線', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_1', std: '(依核定施工圖號：_______抽查前量化填入)沿開挖斷面外圈左右各___°±___°', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_2', std: '(依核定施工圖號：_______抽查前量化填入)每孔間隔_______cm ~___cm', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_3', std: '孔位無侵入設計開挖線', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
             ]
           },
           {
-            id: 'mg_mid_2', name: '鑽孔及鋼管', isStopPoint: false,
+            id: 'mg_mid_2', name: '專業人力', isStopPoint: false,
             criteriaList: [
-              { id: 'cr_mid_3', std: '派駐具實際操作機具經驗專業工程師', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_4', std: '鋼管安裝一個輪進', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_5', std: '水灰比(W/B)≧1', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_4', std: '(依核定施工計畫填入相關人員)派駐具實際操作機具經驗專業工程師', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }            ]
+          },
+          {
+            id: 'mg_mid_3', name: '鑽孔及鋼管', isStopPoint: false,
+            criteriaList: [
+              { id: 'cr_mid_5', std: '(依核定施工圖號：_______抽查前量化填入)孔徑ø≧____mm', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_6', std: '(依核定施工圖號：_______抽查前量化填入)□鑽孔深度=____m ~____m\n□其他鑽孔深度=____m ~____m', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_7', std: '(依核定施工圖號：_______抽查前量化填入)鋼管安裝一個輪進____支', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
             ]
           },
           {
-            id: 'mg_mid_3', name: '固結灌漿', isStopPoint: true,
+            id: 'mg_mid_4', name: '固結灌漿', isStopPoint: true,
             criteriaList: [
-              { id: 'cr_mid_6', std: '施灌方向由低處往高處逐管施灌', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_7', std: '吃漿量低於5公升時，可視為施灌完成', method: '壓力表/流量紀錄', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_8', std: '水灰比(W/B)≧1', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_9', std: '施灌方向由低處往高處逐管施灌吃漿量低於5公升時，可視為施灌完成\n□壓力3.0kgf/cm2以下、15分鐘\n□壓力3.0~8.0 kgf/cm2、10分鐘\n□壓力8.0~15.0 kgf/cm2、5分鐘\n□壓力大於15 kgf/cm2、3分鐘', method: '壓力表/流量紀錄', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+            ]
+          },
+          {
+            id: 'mg_mid_5', name: '鋼管封口', isStopPoint: false,
+            criteriaList: [
+              { id: 'cr_mid_10', std: '鋼管活栓或閥，栓緊至無溢漿', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
             ]
           }
+        ]
+      },
+{
+    id: 'fl_post_1', phase: 'post', flowName: '清理及檢視', isSafetyPoint: true,
+    mgmtItems: [
+      {
+        id: 'mg_post_1', name: '環境', isStopPoint: true,
+        criteriaList: [
+          { id: 'cr_post_1', std: '廢棄物搬離現場並清理乾淨', method: '目視', freq: '每處', action: '改正', customRecord: '', note: '' }
         ]
       },
       {
-        id: 'fl_post_1', phase: 'post', flowName: '清理及檢視', isSafetyPoint: true,
-        mgmtItems: [
-          {
-            id: 'mg_post_1', name: '鋼管封口', isStopPoint: false,
-            criteriaList: [
-              { id: 'cr_post_1', std: '鋼管活栓或閥，栓緊至無溢漿', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
-            ]
-          },
-          {
-            id: 'mg_post_2', name: '圍岩', isStopPoint: true,
-            criteriaList: [
-              { id: 'cr_post_2', std: '檢視圍岩無鬆脫', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
-            ]
-          }
+        id: 'mg_post_2', name: '圍岩', isStopPoint: true,
+        criteriaList: [
+          { id: 'cr_post_2', std: '檢視圍岩無鬆脫', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
         ]
-      },
-      createDefaultPostFlow()
-    ];
+      }
+    ]
+  },
+         ];
 
     flowSettings = {
       enablePhases: true,
