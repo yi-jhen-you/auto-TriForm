@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>工程三階表單半自動生成系統 V18</title>
+  <title>工程三階表單半自動生成系統 V19</title>
   <style>
     * { box-sizing: border-box; font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 0; background-color: #e2e8f0; color: #0f172a; font-size: 14px; }
@@ -42,7 +42,9 @@
 
     /* 按鈕樣式 */
     .btn { padding: 6px 11px; border-radius: 6px; font-size: 0.83rem; font-weight: 700; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap; }
-    .btn-xs { padding: 3px 7px; font-size: 0.76rem; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    .btn-xs { padding: 2px 6px; font-size: 0.75rem; border-radius: 4px; font-weight: 700; cursor: pointer; line-height: 1.3; }
+    .btn-tri { padding: 2px 5px; font-size: 0.72rem; border-radius: 4px; font-weight: 700; cursor: pointer; background: #fff; border: 1px solid #94a3b8; color: #1e293b; line-height: 1.2; }
+    .btn-tri:hover { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
     .btn-outline { background: #fff; border: 1.5px solid #cbd5e1; color: #334155; }
     .btn-outline:hover { background: #f1f5f9; border-color: #94a3b8; }
     .btn-primary { background: #2563eb; color: #fff; }
@@ -55,7 +57,7 @@
     .btn-purple:hover { background: #4338ca; }
     .btn-amber { background: #d97706; color: #fff; }
     .btn-amber:hover { background: #b45309; }
-    .btn-danger-ghost { background: #fff; border: 1px solid #fca5a5; color: #dc2626; padding: 2px 6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.75rem; }
+    .btn-danger-ghost { background: #fff; border: 1px solid #fca5a5; color: #dc2626; padding: 2px 6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.75rem; line-height: 1.2; }
     .btn-danger-ghost:hover { background: #fee2e2; }
 
     /* 表單輸入控制項 */
@@ -121,11 +123,42 @@
     td.b-post-group-odd  { background-color: #bbf7d0 !important; }
     td.b-post-group-even { background-color: #f7fee7 !important; }
 
+    /* 管理項目(A) 第二層子項目視覺辨識 */
+    td.mgmt-sub-cell {
+      border-left: 3px solid #2563eb !important;
+      background-image: linear-gradient(to right, rgba(37, 99, 235, 0.06), transparent 18px) !important;
+    }
+    .sub-level-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      padding: 0 5px;
+      border-radius: 3px;
+      margin-bottom: 3px;
+    }
+
+    .cell-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .cell-toolbar-left, .cell-toolbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
     .cell-input { width: 100%; border: 1px solid rgba(15, 23, 42, 0.22) !important; background: rgba(255, 255, 255, 0.72) !important; padding: 4px 6px !important; font-size: 0.86rem !important; border-radius: 4px !important; color: #000; line-height: 1.25; resize: vertical; white-space: pre-wrap; word-break: break-word; transition: background-color 0.15s, border-color 0.15s; }
     .cell-input:hover { background: rgba(255, 255, 255, 0.9) !important; }
     .cell-input:focus { background: #ffffff !important; border-color: #2563eb !important; box-shadow: 0 0 0 2px rgba(37,99,235,0.2) !important; }
 
-    .drag-handle { cursor: grab; color: #334155; font-size: 0.82rem; user-select: none; padding: 2px 5px; border-radius: 4px; display: inline-block; font-weight: bold; background: rgba(255,255,255,0.85); border: 1px solid #94a3b8; }
+    .drag-handle { cursor: grab; color: #334155; font-size: 0.78rem; user-select: none; padding: 2px 5px; border-radius: 4px; display: inline-block; font-weight: bold; background: rgba(255,255,255,0.85); border: 1px solid #94a3b8; line-height: 1.2; }
     .drag-handle:hover { color: #0f172a; background: #cbd5e1; }
     .drag-handle:active { cursor: grabbing; }
     .drag-over-top { border-top: 4px solid #2563eb !important; }
@@ -214,7 +247,7 @@
         <div class="card card-red">
           <div class="card-title">
             <div>
-              <span style="font-size:1.06rem; color:#1e293b;">📋 施工抽查標準表（管理項目可跨工項/跨階段拖曳整合，按住 <b style="color:#2563eb;">☰</b> 即可拖曳）</span>
+              <span style="font-size:1.06rem; color:#1e293b;">📋 施工抽查標準表（支援一層／兩層管理項目，按 <b style="color:#2563eb;">▲/▼</b> 升降階、按住 <b style="color:#2563eb;">☰</b> 跨工項/階段拖曳）</span>
             </div>
             <div style="display:flex; gap:8px;">
               <button class="btn btn-primary" onclick="copyStandardTable()">📋 複製標準表 (貼上 Word)</button>
@@ -236,10 +269,11 @@
               <button type="button" class="sym-btn" onmousedown="insertSymbol(event, 'cm²')">cm²</button>
               <button type="button" class="sym-btn" onmousedown="insertSymbol(event, 'cm³')">cm³</button>
               <button type="button" class="sym-btn" onmousedown="insertSymbol(event, 'kgf/cm²')">kgf/cm²</button>
+              <button type="button" class="sym-btn" onmousedown="insertSymbol(event, '%')">%</button>
               <button type="button" class="sym-btn" onmousedown="insertSymbol(event, '(依核定施工圖號： ______抽查前量化填入)')">填入施工圖號</button>
             </div>
             <div style="font-size:0.8rem; color:#cbd5e1;">
-              💡 <b style="color:#60a5fa;">★ 檢驗停留點</b> 勾選於「管理項目(A)」，<b style="color:#f87171;">※ 安衛點</b> 勾選於「施工工項」
+              💡 <b style="color:#60a5fa;">▲</b> 升階 / <b style="color:#60a5fa;">▼</b> 降階可調整層級
             </div>
           </div>
 
@@ -252,17 +286,17 @@
             <table class="wysiwyg-table">
               <thead>
                 <tr>
-                  <th style="width:54px;">階段</th>
-                  <th style="width:170px;">施工工項 (流程)<br><small style="color:#dc2626;">(勾選 ※ 安衛點)</small></th>
-                  <th style="width:170px;">管理項目 (A)<br><small style="color:#0033CC;">(勾選 ★ 檢驗停留點，可跨工項/階段拖曳)</small></th>
-                  <th style="width:235px;">抽查標準 (B)<br><small style="color:#475569;">(定量 / 定性標準)</small></th>
-                  <th style="width:56px;">抽查<br>時機</th>
-                  <th style="width:85px;">抽查方法</th>
-                  <th style="width:85px;">抽查頻率<br><small style="color:#a16207;">(檢驗停留點禁填不定期)</small></th>
-                  <th style="width:88px;">不符合之<br>處置方法</th>
-                  <th style="width:150px;">管理紀錄<br><small style="color:#475569;">(階段勾選本表 / 填其他表)</small></th>
-                  <th style="width:65px;">備註</th>
-                  <th style="width:42px;">刪列</th>
+                  <th style="width:52px;">階段</th>
+                  <th style="width:185px;">施工工項 (流程)<br><small style="color:#dc2626;">(勾選 ※ 安衛點)</small></th>
+                  <th colspan="2" style="width:210px;">管理項目 (A)<br><small style="color:#0033CC;">(支援一層 / 兩層，勾選 ★ 檢驗停留點)</small></th>
+                  <th style="width:230px;">抽查標準 (B)<br><small style="color:#475569;">(定量 / 定性標準)</small></th>
+                  <th style="width:54px;">抽查<br>時機</th>
+                  <th style="width:82px;">抽查方法</th>
+                  <th style="width:82px;">抽查頻率<br><small style="color:#a16207;">(停留點禁填不定期)</small></th>
+                  <th style="width:84px;">不符合之<br>處置方法</th>
+                  <th style="width:140px;">管理紀錄<br><small style="color:#475569;">(階段勾選 / 其他表)</small></th>
+                  <th style="width:62px;">備註</th>
+                  <th style="width:40px;">刪列</th>
                 </tr>
               </thead>
               <tbody id="wysiwygTbody"></tbody>
@@ -289,17 +323,17 @@
           </div>
           <div class="form-field">
             <label>1. 抽查標準表編號與名稱 (頁籤 1)：</label>
-            <input type="text" id="stdTitleInput" value="表02421-A隧道開挖先撐管冪輔助工法施工抽查標準" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
+            <input type="text" id="stdTitleInput" value="表 02432 隧道鑽孔及灌漿施工抽查標準" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
             <span id="err_stdTitle" class="err-msg" style="display:none;">⚠ 請填入抽查標準表標題與編號</span>
           </div>
           <div class="form-field">
             <label>2. 施工抽查表編號與名稱 (頁籤 2 & 管理紀錄 & 流程圖)：</label>
-            <input type="text" id="chkFormTitleInput" value="表02421-A隧道開挖先撐管冪輔助工法施工抽查紀錄表" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
+            <input type="text" id="chkFormTitleInput" value="表 02432 隧道鑽孔及灌漿施工抽查紀錄表" placeholder="請填入編號與名稱 (必填)" oninput="syncGlobalConfig()">
             <span id="err_chkTitle" class="err-msg" style="display:none;">⚠ 請填入施工抽查表編號與名稱</span>
           </div>
           <div class="form-field" style="margin-bottom:4px;">
             <label>3. 施工流程圖標題 (頁籤 3 頂部)：</label>
-            <input type="text" id="flowTitleInput" value="隧道開挖先撐管冪輔助工法施工抽查程序" placeholder="例如：隧道開挖先撐管冪輔助工法施工抽查程序" oninput="syncGlobalConfig()">
+            <input type="text" id="flowTitleInput" value="隧道鑽孔及灌漿施工抽查程序" placeholder="例如：隧道鑽孔及灌漿施工抽查程序" oninput="syncGlobalConfig()">
             <span id="err_flowTitle" class="err-msg" style="display:none;">⚠ 請填入施工流程圖標題</span>
           </div>
         </div>
@@ -497,7 +531,7 @@
     <div class="modal-title">📋 智慧貼上 Word「抽查標準表」自動解析匯入</div>
     <p style="font-size:0.86rem; color:#475569; margin-top:0; line-height:1.5;">
       請在 Word 選取整張「抽查標準表」按 <code>Ctrl+C</code>，點擊下方虛線框按 <code>Ctrl+V</code> 貼上。<br>
-      ✨ <b>智慧歸位與防呆提醒</b>：系統會自動跳過重複表頭、依欄位名稱精準對應，將 <b style="color:#0033CC;">★</b> 歸位至「管理項目(A)」、<b style="color:#CC0000;">※</b> 歸位至「施工工項」，並在施工後最下方一律帶入預設管理標準「※清理 / ★環境 / 廢棄物搬離現場並清理乾淨 / 目視 / 每處」（不需要可自行刪除），同時<b>自動清空右上角 3 個表單標題（亮起黃框提醒輸入新編號與名稱）</b>，並完整保留目前已帶入與勾選的安衛表單！
+      ✨ <b>智慧歸位與防呆提醒</b>：系統會自動辨識「一層或兩層管理項目」、跳過重複表頭、將 <b style="color:#0033CC;">★</b> 歸位至「管理項目(A)」、<b style="color:#CC0000;">※</b> 歸位至「施工工項」，並在施工後最下方一律帶入預設「※清理 / ★環境 / 廢棄物搬離現場並清理乾淨 / 目視 / 每處」（不需要可自行刪除），同時<b>自動清空右上角 3 個表單標題</b>並保留安衛表單索引庫！
     </p>
     <div id="pasteEditableArea" class="paste-editable" contenteditable="true"></div>
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -513,9 +547,8 @@
 <div id="toastBox" class="toast-fixed"></div>
 
 <script>
-  const STORAGE_KEY = 'THREE_TIER_FORM_SYSTEM_V18_STATE';
+  const STORAGE_KEY = 'THREE_TIER_FORM_SYSTEM_V19_STATE';
 
-  // 內建安衛表單清單（來源：安衛表單清單.pdf 共 45 筆）
   const SAFETY_FORM_CATALOG = [
     { seq: 1, name: '安全衛生業務抽查紀錄表', code: '表01523-101', note: '' },
     { seq: 2, name: '事件(故)與災害調查表', code: '表01523-102', note: '' },
@@ -580,6 +613,26 @@
   let tempCatalogSelectedSet = new Set();
   let activeCatalogKeyword = '';
   let phaseMainFormChecked = { pre: false, mid: true, post: true };
+
+  /**
+   * 資料結構說明：
+   * appData = [
+   *   {
+   *     id, phase, flowName, isSafetyPoint,
+   *     mgmtItems: [
+   *       {
+   *         id, name, isStopPoint,
+   *         // 一層管理項目時，criteriaList 有資料，subItems 為空陣列 []
+   *         criteriaList: [ { id, std, method, freq, action, customRecord, note } ],
+   *         // 兩層管理項目時，subItems 有資料（如：漿液配比、灌漿壓力、灌漿完成）
+   *         subItems: [
+   *           { id, name, isStopPoint, criteriaList: [ ... ] }
+   *         ]
+   *       }
+   *     ]
+   *   }
+   * ]
+   */
   let appData = [];
 
   let flowSettings = {
@@ -593,7 +646,7 @@
   };
 
   let lastFocusedInput = null;
-  let dragState = { type: null, flowId: null, mgmtId: null };
+  let dragState = { type: null, flowId: null, mgmtId: null, subId: null };
 
   window.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('focusin', (e) => {
@@ -654,18 +707,42 @@
     return /\d/.test(String(str || ''));
   }
 
+  function getMgmtRowCount(mgmt) {
+    if (Array.isArray(mgmt.subItems) && mgmt.subItems.length > 0) {
+      return mgmt.subItems.reduce((acc, s) => acc + (s.criteriaList ? s.criteriaList.length : 0), 0);
+    }
+    return mgmt.criteriaList ? mgmt.criteriaList.length : 0;
+  }
+
+  function getFlowRowCount(flow) {
+    return flow.mgmtItems.reduce((acc, m) => acc + getMgmtRowCount(m), 0);
+  }
+
+  function normalizeAppData(dataArr) {
+    if (!Array.isArray(dataArr)) return [];
+    return dataArr.map(f => ({
+      ...f,
+      mgmtItems: (f.mgmtItems || []).map(m => ({
+        ...m,
+        criteriaList: Array.isArray(m.criteriaList) ? m.criteriaList : [],
+        subItems: Array.isArray(m.subItems) ? m.subItems : []
+      }))
+    }));
+  }
+
   function createDefaultPostFlow() {
     const uid = Date.now() + Math.floor(Math.random() * 1000);
     return {
       id: 'fl_post_' + uid,
       phase: 'post',
-      flowName: '清理及檢視',
+      flowName: '清理',
       isSafetyPoint: true,
       mgmtItems: [
         {
           id: 'mg_post_' + uid,
           name: '環境',
           isStopPoint: true,
+          subItems: [],
           criteriaList: [
             {
               id: 'cr_post_' + uid,
@@ -682,7 +759,6 @@
     };
   }
 
-  // 取得索引庫中已被勾選引用的表單，輸出為「表單編號 + 表單名稱」
   function getCheckedSafetyFormCodeAndNames() {
     return safetyForms
       .filter(sf => !!sf.selected && ((sf.name || '').trim() || (sf.code || '').trim()))
@@ -710,17 +786,17 @@
     return parts.join('/');
   }
 
-  // ==================== 預設範例（隧道開挖先撐管冪輔助工程） ====================
+  // ==================== 預設範例（02432 隧道鑽孔及灌漿V8.pdf） ====================
   function loadSampleData() {
     safetyForms = [
-      { id: 'cat_4', name: '一般施工安全衛生抽查紀錄表', code: '表01523-G01', selected: true, isEditing: false },
-      { id: 'cat_43', name: '隧道工程施工安全衛生抽查紀錄表', code: '表01523-W32', selected: false, isEditing: false }
+      { id: 'cat_43', name: '隧道工程施工安全衛生抽查紀錄表', code: '表01523-W32', selected: true, isEditing: false },
+      { id: 'cat_4', name: '一般施工安全衛生抽查紀錄表', code: '表01523-G01', selected: false, isEditing: false }
     ];
     phaseMainFormChecked = { pre: false, mid: true, post: true };
 
-    document.getElementById('stdTitleInput').value = '表02421-A隧道開挖先撐管冪輔助工法施工抽查標準';
-    document.getElementById('chkFormTitleInput').value = '表02421-A隧道開挖先撐管冪輔助工法施工抽查紀錄表';
-    document.getElementById('flowTitleInput').value = '隧道開挖先撐管冪輔助工法施工抽查程序';
+    document.getElementById('stdTitleInput').value = '表 02432 隧道鑽孔及灌漿施工抽查標準';
+    document.getElementById('chkFormTitleInput').value = '表 02432 隧道鑽孔及灌漿施工抽查紀錄表';
+    document.getElementById('flowTitleInput').value = '隧道鑽孔及灌漿施工抽查程序';
     document.getElementById('chkPlanHeader').value = '台灣世曦工程顧問股份有限公司';
     document.getElementById('chkShowIsoCode').checked = true;
     document.getElementById('chkDocCode').value = 'QP-11103B-05-01';
@@ -736,78 +812,80 @@
         id: 'fl_pre_1', phase: 'pre', flowName: '施工前準備工作', isSafetyPoint: true,
         mgmtItems: [
           {
-            id: 'mg_pre_1', name: '證明文件', isStopPoint: false,
+            id: 'mg_pre_1', name: '證明文件', isStopPoint: false, subItems: [],
             criteriaList: [
               { id: 'cr_pre_1', std: '施工計畫核定紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核可文號', note: '' },
               { id: 'cr_pre_2', std: '施工圖核定紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核可文號', note: '' },
-              { id: 'cr_pre_3', std: '壓力表及流量表校驗合格紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '校驗報告', note: '' }
+              { id: 'cr_pre_3', std: '地質探查報告核定紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '核可文號', note: '' }
             ]
           },
           {
-            id: 'mg_pre_2', name: '進場材料', isStopPoint: true,
+            id: 'mg_pre_2', name: '設備', isStopPoint: false, subItems: [],
             criteriaList: [
-              { id: 'cr_pre_4', std: '合格材料(鋼管)抽驗紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '材料/設備品質抽驗紀錄表', note: '' }
+              { id: 'cr_pre_4', std: '1年內經合格試驗單位校驗合格(流量計、壓力表)紀錄', method: '文件查閱', freq: '每次', action: '不得施工', customRecord: '', note: '' }
+            ]
+          },
+          {
+            id: 'mg_pre_3', name: '材料進場', isStopPoint: true, subItems: [],
+            criteriaList: [
+              { id: 'cr_pre_5', std: '合格材料(水泥、化學藥劑、聚氨酯)抽驗紀錄', method: '文件查閱', freq: '每批', action: '不得施工', customRecord: '材料/設備品質抽驗紀錄表', note: '' }
             ]
           }
         ]
       },
       {
-        id: 'fl_mid_1', phase: 'mid', flowName: '隧道開挖先撐管冪工程', isSafetyPoint: true,
+        id: 'fl_mid_1', phase: 'mid', flowName: '隧道鑽孔灌漿作業', isSafetyPoint: true,
         mgmtItems: [
           {
-            id: 'mg_mid_1', name: '孔位放樣', isStopPoint: false,
+            id: 'mg_mid_1', name: '孔位放樣', isStopPoint: false, subItems: [],
             criteriaList: [
-              { id: 'cr_mid_1', std: '(依核定施工圖號：_______抽查前量化填入)沿開挖斷面外圈左右各___°±___°', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_2', std: '(依核定施工圖號：_______抽查前量化填入)每孔間隔_______cm ~___cm', method: '經緯儀', freq: '不定期', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_3', std: '孔位無侵入設計開挖線', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_1', std: '(依核定施工圖號：_______抽查前量化填入)\n間距_______cm±5cm', method: '全站經緯儀/\n捲尺', freq: '不定期', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_2', std: '(依核定施工圖號：_______抽查前量化填入)\n孔數_______孔', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
             ]
           },
           {
-            id: 'mg_mid_2', name: '專業人力', isStopPoint: false,
+            id: 'mg_mid_2', name: '鑽孔', isStopPoint: true, subItems: [],
             criteriaList: [
-              { id: 'cr_mid_4', std: '(依核定施工計畫填入相關人員)派駐具實際操作機具經驗專業工程師', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }            ]
-          },
-          {
-            id: 'mg_mid_3', name: '鑽孔及鋼管', isStopPoint: false,
-            criteriaList: [
-              { id: 'cr_mid_5', std: '(依核定施工圖號：_______抽查前量化填入)孔徑ø≧____mm', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_6', std: '(依核定施工圖號：_______抽查前量化填入)□鑽孔深度=____m ~____m\n□其他鑽孔深度=____m ~____m', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_7', std: '(依核定施工圖號：_______抽查前量化填入)鋼管安裝一個輪進____支', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_3', std: '(依核定施工圖號：_______抽查前量化填入)\n孔徑ø≧_______mm', method: '捲尺', freq: '每次', action: '改正', customRecord: '', note: '' },
+              { id: 'cr_mid_4', std: '(依核定施工圖號：_______抽查前量化填入)\n深度L≧_______m', method: '捲尺', freq: '每次', action: '改正', customRecord: '', note: '' }
             ]
           },
           {
-            id: 'mg_mid_4', name: '固結灌漿', isStopPoint: true,
-            criteriaList: [
-              { id: 'cr_mid_8', std: '水灰比(W/B)≧1', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' },
-              { id: 'cr_mid_9', std: '施灌方向由低處往高處逐管施灌吃漿量低於5公升時，可視為施灌完成\n□壓力3.0kgf/cm2以下、15分鐘\n□壓力3.0~8.0 kgf/cm2、10分鐘\n□壓力8.0~15.0 kgf/cm2、5分鐘\n□壓力大於15 kgf/cm2、3分鐘', method: '壓力表/流量紀錄', freq: '每輪進', action: '改正', customRecord: '', note: '' }
+            // 兩層管理項目範例：固結灌漿（第一層） -> 漿液配比 / 灌漿壓力 / 灌漿完成（第二層）
+            id: 'mg_mid_3', name: '固結灌漿', isStopPoint: false, criteriaList: [],
+            subItems: [
+              {
+                id: 'sub_mid_1', name: '漿液配比', isStopPoint: false,
+                criteriaList: [
+                  { id: 'cr_mid_5', std: '(依核定施工計畫抽查前量化填入)\n水泥灌漿：\n□比重：_______±0.05\n□比例：A液：B液 = ____：____', method: '泥漿比重計/\n量杯', freq: '不定期', action: '改正', customRecord: '', note: '' },
+                  { id: 'cr_mid_6', std: '(依核定施工計畫抽查前量化填入)\n化學灌漿：\n□比例：A液：B液 = ____：____', method: '量杯', freq: '不定期', action: '改正', customRecord: '', note: '' },
+                  { id: 'cr_mid_7', std: '(依核定施工計畫抽查前量化填入)\n聚胺酯灌漿：\n□比例：A液：B液 = ____：____\n□其他：', method: '量杯', freq: '不定期', action: '改正', customRecord: '', note: '' }
+                ]
+              },
+              {
+                id: 'sub_mid_2', name: '灌漿壓力', isStopPoint: false,
+                criteriaList: [
+                  { id: 'cr_mid_8', std: '(依核定施工計畫抽查前量化填入)\n2≧P≦20kgf/cm²\n_______kgf/cm²', method: '壓力表', freq: '不定期', action: '改正', customRecord: '', note: '' }
+                ]
+              },
+              {
+                id: 'sub_mid_3', name: '灌漿完成', isStopPoint: false,
+                criteriaList: [
+                  { id: 'cr_mid_9', std: '□灌漿在下表規定壓力及時間下，流量低於5公升時，可視為施灌完成\n□ P≦3.0 kgf/cm²：≧15分\n□ 3.0<P≦8.0 kgf/cm²：≧10分\n□ 8.0<P≦15.0 kgf/cm²：≧5分\n□ P>15.0 kgf/cm²：≧3分\n□灌注至溢漿', method: '壓力表/\n流量計/\n目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
+                ]
+              }
             ]
           },
           {
-            id: 'mg_mid_5', name: '鋼管封口', isStopPoint: false,
+            id: 'mg_mid_4', name: '取樣', isStopPoint: true, subItems: [],
             criteriaList: [
-              { id: 'cr_mid_10', std: '鋼管活栓或閥，栓緊至無溢漿', method: '目視', freq: '不定期', action: '改正', customRecord: '', note: '' }
+              { id: 'cr_mid_10', std: '(依核定施工計畫提出檢驗方式)\n□鑽心試驗 □透水試驗\n驗證孔：_______孔\n(取灌漿孔數量5%，最少取1孔)', method: '目視', freq: '每次', action: '改正', customRecord: '', note: '' }
             ]
           }
         ]
       },
-{
-    id: 'fl_post_1', phase: 'post', flowName: '清理及檢視', isSafetyPoint: true,
-    mgmtItems: [
-      {
-        id: 'mg_post_1', name: '環境', isStopPoint: true,
-        criteriaList: [
-          { id: 'cr_post_1', std: '廢棄物搬離現場並清理乾淨', method: '目視', freq: '每處', action: '改正', customRecord: '', note: '' }
-        ]
-      },
-      {
-        id: 'mg_post_2', name: '圍岩', isStopPoint: true,
-        criteriaList: [
-          { id: 'cr_post_2', std: '檢視圍岩無鬆脫', method: '目視', freq: '每輪進', action: '改正', customRecord: '', note: '' }
-        ]
-      }
-    ]
-  },
-         ];
+      createDefaultPostFlow()
+    ];
 
     flowSettings = {
       enablePhases: true,
@@ -829,7 +907,7 @@
   function saveStateToLocalStorage() {
     try {
       const stateObj = {
-        version: '18.0',
+        version: '19.0',
         savedAt: new Date().toISOString(),
         globalConfig: {
           stdTitle: document.getElementById('stdTitleInput').value,
@@ -911,7 +989,7 @@
       safetyForms = Array.isArray(saved.safetyForms)
         ? saved.safetyForms.map(sf => ({ ...sf, selected: !!sf.selected, isEditing: false }))
         : [];
-      appData = saved.appData;
+      appData = normalizeAppData(saved.appData);
       return true;
     } catch (e) {
       return false;
@@ -919,7 +997,7 @@
   }
 
   function confirmResetSample() {
-    if (confirm('確定要重置為預設範例（隧道開挖先撐管冪輔助工程）嗎？')) {
+    if (confirm('確定要重置為預設範例（02432 隧道鑽孔及灌漿）嗎？')) {
       loadSampleData();
       refreshAllViews(true);
       showToast('已重置為預設範例資料！');
@@ -974,6 +1052,20 @@
       errors.push('右側「安衛表單索引庫」尚未勾選任何安衛表單（請勾選需引用的表單或自「安衛表單清單庫」帶入）！');
     }
 
+    const checkCriteriaList = (itemName, isStop, cList) => {
+      cList.forEach(cr => {
+        if (!cr.std.trim()) {
+          errors.push(`管理項目「${itemName || '未命名'}」的抽查標準(B)不可空白`);
+        }
+        if (!cr.freq.trim()) {
+          errors.push(`管理項目「${itemName || '未命名'}」的抽查頻率不可空白`);
+        }
+        if (isStop && cr.freq.includes('不定期')) {
+          errors.push(`【停留點防呆】管理項目「★ ${itemName}」為檢驗停留點，抽查頻率不可填「${cr.freq}」！`);
+        }
+      });
+    };
+
     appData.forEach(flow => {
       if (!flow.flowName.trim()) {
         errors.push(`【${getPhaseLabel(flow.phase)}】有施工工項名稱空白`);
@@ -982,17 +1074,16 @@
         if (!mgmt.name.trim()) {
           errors.push(`「${flow.flowName}」底下有管理項目(A)名稱空白`);
         }
-        mgmt.criteriaList.forEach(cr => {
-          if (!cr.std.trim()) {
-            errors.push(`管理項目「${mgmt.name || '未命名'}」的抽查標準(B)不可空白`);
-          }
-          if (!cr.freq.trim()) {
-            errors.push(`管理項目「${mgmt.name || '未命名'}」的抽查頻率不可空白`);
-          }
-          if (mgmt.isStopPoint && cr.freq.includes('不定期')) {
-            errors.push(`【停留點防呆】管理項目「★ ${mgmt.name}」為檢驗停留點，抽查頻率不可填「${cr.freq}」！`);
-          }
-        });
+        if (Array.isArray(mgmt.subItems) && mgmt.subItems.length > 0) {
+          mgmt.subItems.forEach(sub => {
+            if (!sub.name.trim()) {
+              errors.push(`「${mgmt.name}」底下有子管理項目名稱空白`);
+            }
+            checkCriteriaList(`${mgmt.name}-${sub.name}`, mgmt.isStopPoint || sub.isStopPoint, sub.criteriaList);
+          });
+        } else {
+          checkCriteriaList(mgmt.name, mgmt.isStopPoint, mgmt.criteriaList);
+        }
       });
     });
 
@@ -1061,7 +1152,7 @@
     lastFocusedInput.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
-  // ==================== 安衛表單清單庫視窗（按 Enter 或點搜尋才篩選） ====================
+  // ==================== 安衛表單清單庫視窗 ====================
   function openSafetyCatalogModal() {
     tempCatalogSelectedSet = new Set();
     safetyForms.forEach(sf => {
@@ -1147,7 +1238,6 @@
     const chosenCatalogItems = SAFETY_FORM_CATALOG.filter(item => tempCatalogSelectedSet.has(item.seq));
     const existingById = new Map(safetyForms.map(sf => [sf.id, sf]));
 
-    // 帶入索引庫時預設全部沒有勾選（selected: false），由使用者在索引庫自行勾選引用
     const nextForms = chosenCatalogItems.map(item => {
       const catId = 'cat_' + item.seq;
       const prev = existingById.get(catId);
@@ -1243,6 +1333,188 @@
     refreshAllViews();
   }
 
+  // ==================== 升降階邏輯（第二層工項 & 第三層管理項目） ====================
+
+  // 第二層（施工工項）升階：施工後 -> 施工中 -> 施工前
+  function promoteFlow(flowId) {
+    const idx = appData.findIndex(f => String(f.id) === String(flowId));
+    if (idx === -1) return;
+    const flow = appData[idx];
+    if (flow.phase === 'pre') {
+      showToast('【施工前】已是最前階段，無法再升階！', true);
+      return;
+    }
+    const nextPhase = flow.phase === 'post' ? 'mid' : 'pre';
+    moveFlowToPhase(flowId, nextPhase, 'end', null, false);
+  }
+
+  // 第二層（施工工項）降階：併入上方同階段工項，成為其底下的管理項目
+  function demoteFlow(flowId) {
+    const flowIdx = appData.findIndex(f => String(f.id) === String(flowId));
+    if (flowIdx === -1) return;
+    const flow = appData[flowIdx];
+
+    // 尋找同階段中緊鄰在它上方的施工工項
+    let prevFlow = null;
+    for (let i = flowIdx - 1; i >= 0; i--) {
+      if (appData[i].phase === flow.phase) {
+        prevFlow = appData[i];
+        break;
+      }
+    }
+    if (!prevFlow) {
+      showToast(`【${getPhaseLabel(flow.phase)}】第一個工項上方沒有可併入的工項，無法降階！`, true);
+      return;
+    }
+
+    // 從 appData 抽出此工項
+    appData.splice(flowIdx, 1);
+
+    // 將此工項轉成管理項目併入 prevFlow
+    // 若此工項原本只有 1 個管理項目且名稱相同，或直接將其底下管理項目併入
+    if (flow.mgmtItems.length === 1 && (!flow.mgmtItems[0].subItems || flow.mgmtItems[0].subItems.length === 0)) {
+      const single = flow.mgmtItems[0];
+      prevFlow.mgmtItems.push({
+        id: 'mg_' + Date.now(),
+        name: flow.flowName || single.name,
+        isStopPoint: single.isStopPoint,
+        subItems: [],
+        criteriaList: single.criteriaList
+      });
+    } else {
+      // 將原本工項轉為兩層管理項目，底下掛原有的管理項目
+      const subList = [];
+      flow.mgmtItems.forEach(m => {
+        if (m.subItems && m.subItems.length > 0) {
+          m.subItems.forEach(s => subList.push(s));
+        } else {
+          subList.push({
+            id: m.id,
+            name: m.name,
+            isStopPoint: m.isStopPoint,
+            criteriaList: m.criteriaList
+          });
+        }
+      });
+      prevFlow.mgmtItems.push({
+        id: 'mg_' + Date.now(),
+        name: flow.flowName,
+        isStopPoint: flow.mgmtItems.some(m => m.isStopPoint),
+        criteriaList: [],
+        subItems: subList
+      });
+    }
+
+    if (String(flowSettings.splitTaskId) === String(flowId)) flowSettings.splitTaskId = null;
+    refreshAllViews();
+    showToast(`已將工項「${flow.flowName}」降階併入「${prevFlow.flowName}」底下！`);
+  }
+
+  // 第三層（管理項目）升階：
+  // 1) 若為兩層中的子項目（subId 有值）：升階為同一層（第一層管理項目），緊接在原主項目之後
+  // 2) 若已是第一層管理項目（subId 為 null）：升階為獨立的第二層「施工工項」
+  function promoteMgmtOrSub(flowId, mgmtId, subId = null) {
+    const flowIdx = appData.findIndex(f => String(f.id) === String(flowId));
+    if (flowIdx === -1) return;
+    const flow = appData[flowIdx];
+    const mgmtIdx = flow.mgmtItems.findIndex(m => String(m.id) === String(mgmtId));
+    if (mgmtIdx === -1) return;
+    const mgmt = flow.mgmtItems[mgmtIdx];
+
+    if (subId) {
+      // 子項目升階 -> 與原主項目同一層（第一層管理項目）
+      const subIdx = mgmt.subItems.findIndex(s => String(s.id) === String(subId));
+      if (subIdx === -1) return;
+      const [sub] = mgmt.subItems.splice(subIdx, 1);
+
+      // 若原主項目已無其他子項目，將其轉回一般單層管理項目
+      if (mgmt.subItems.length === 0) {
+        mgmt.criteriaList = [{
+          id: 'cr_' + Date.now(),
+          std: '依設計圖說及規範辦理',
+          method: '目視',
+          freq: '每次',
+          action: getDefaultActionByPhase(flow.phase),
+          customRecord: '',
+          note: ''
+        }];
+      }
+
+      const promotedMgmt = {
+        id: 'mg_' + Date.now() + '_' + Math.floor(Math.random() * 100),
+        name: sub.name,
+        isStopPoint: !!sub.isStopPoint,
+        subItems: [],
+        criteriaList: sub.criteriaList
+      };
+      flow.mgmtItems.splice(mgmtIdx + 1, 0, promotedMgmt);
+      refreshAllViews();
+      showToast(`已將「${sub.name}」升階為與「${mgmt.name}」同一層！`);
+    } else {
+      // 第一層管理項目升階 -> 成為獨立的第二層「施工工項」
+      if (flow.mgmtItems.length <= 1) {
+        showToast('此施工工項僅剩 1 個管理項目，無法再升階拆出！', true);
+        return;
+      }
+      const [removedMgmt] = flow.mgmtItems.splice(mgmtIdx, 1);
+      const newFlow = {
+        id: 'fl_' + Date.now(),
+        phase: flow.phase,
+        flowName: removedMgmt.name,
+        isSafetyPoint: flow.isSafetyPoint,
+        mgmtItems: [removedMgmt]
+      };
+      appData.splice(flowIdx + 1, 0, newFlow);
+      refreshAllViews();
+      showToast(`已將管理項目「${removedMgmt.name}」升階為獨立施工工項！`);
+    }
+  }
+
+  // 第三層（管理項目）降階：
+  // 併入緊鄰在它上方的第一層管理項目，成為其第二層子項目
+  function demoteMgmt(flowId, mgmtId) {
+    const flow = appData.find(f => String(f.id) === String(flowId));
+    if (!flow) return;
+    const mgmtIdx = flow.mgmtItems.findIndex(m => String(m.id) === String(mgmtId));
+    if (mgmtIdx <= 0) {
+      showToast('此管理項目上方沒有可歸入的主管理項目，無法降階！', true);
+      return;
+    }
+
+    const targetParent = flow.mgmtItems[mgmtIdx - 1];
+    const [movingMgmt] = flow.mgmtItems.splice(mgmtIdx, 1);
+
+    // 若目標主項目原本是單層（有 criteriaList、無 subItems），先將其原本內容轉成第一個子項目
+    if (!Array.isArray(targetParent.subItems) || targetParent.subItems.length === 0) {
+      targetParent.subItems = [
+        {
+          id: 'sub_' + Date.now() + '_1',
+          name: targetParent.name,
+          isStopPoint: !!targetParent.isStopPoint,
+          criteriaList: targetParent.criteriaList && targetParent.criteriaList.length > 0
+            ? targetParent.criteriaList
+            : [{ id: 'cr_' + Date.now(), std: '', method: '目視', freq: '每次', action: getDefaultActionByPhase(flow.phase), customRecord: '', note: '' }]
+        }
+      ];
+      targetParent.criteriaList = [];
+    }
+
+    // 將被降階的項目加入 targetParent.subItems
+    if (Array.isArray(movingMgmt.subItems) && movingMgmt.subItems.length > 0) {
+      movingMgmt.subItems.forEach(s => targetParent.subItems.push(s));
+    } else {
+      targetParent.subItems.push({
+        id: 'sub_' + Date.now() + '_2',
+        name: movingMgmt.name,
+        isStopPoint: !!movingMgmt.isStopPoint,
+        criteriaList: movingMgmt.criteriaList
+      });
+    }
+
+    refreshAllViews();
+    showToast(`已將「${movingMgmt.name}」降階併入「${targetParent.name}」底下！`);
+  }
+
   // ==================== 抽查標準表編輯器渲染 ====================
   function renderStandardEditor() {
     renderPreservingScroll(() => {
@@ -1261,7 +1533,7 @@
         const phaseCtrlTr = document.createElement('tr');
         phaseCtrlTr.className = 'phase-header-bar';
         phaseCtrlTr.innerHTML = `
-          <td colspan="11">
+          <td colspan="12">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <span>【${p.label}】階段管理紀錄合併設定：
                 <label style="cursor:pointer; margin-left:8px; color:#1e40af; display:inline-flex; align-items:center; gap:5px; background:#eff6ff; padding:2px 8px; border-radius:4px; border:1px solid #93c5fd;">
@@ -1269,7 +1541,7 @@
                   <span>${p.label}整段帶入「本施工抽查表」</span>
                 </label>
               </span>
-              <span style="font-size:0.78rem; color:#64748b; font-weight:normal;">拖曳工項或管理項目至【${p.label}】即可跨階段調整</span>
+              <span style="font-size:0.78rem; color:#64748b; font-weight:normal;">按 ▲ 升階 / ▼ 降階可調整層級，拖曳可跨工項/階段移動</span>
             </div>
           </td>
         `;
@@ -1286,7 +1558,7 @@
               <div style="font-size:1rem; line-height:1.35; margin-bottom:6px;">${p.label.split('').join('<br>')}</div>
               <button class="btn btn-primary btn-xs" onclick="addFlow('${p.key}')">＋工項</button>
             </td>
-            <td colspan="10" style="text-align:center; color:#475569; padding:18px; font-weight:700; vertical-align:middle;">
+            <td colspan="11" style="text-align:center; color:#475569; padding:18px; font-weight:700; vertical-align:middle;">
               📥 目前【${p.label}】尚無工項，可點左側「＋工項」新增，或直接將其他工項拖曳至此處放入
             </td>
           `;
@@ -1295,165 +1567,279 @@
           return;
         }
 
-        let phaseTotalRows = 0;
-        flowsInPhase.forEach(f => f.mgmtItems.forEach(m => { phaseTotalRows += m.criteriaList.length; }));
-
+        const phaseTotalRows = flowsInPhase.reduce((acc, f) => acc + getFlowRowCount(f), 0);
         let phaseCellRendered = false;
         let phaseMgmtGroupCounter = 0;
 
         flowsInPhase.forEach((flow) => {
-          let flowTotalRows = 0;
-          flow.mgmtItems.forEach(m => { flowTotalRows += m.criteriaList.length; });
+          const flowTotalRows = getFlowRowCount(flow);
           let flowCellRendered = false;
 
           flow.mgmtItems.forEach((mgmt) => {
             phaseMgmtGroupCounter++;
             const isOddGroup = (phaseMgmtGroupCounter % 2 === 1);
             const groupColorCls = `b-${p.key}-group-${isOddGroup ? 'odd' : 'even'}`;
-
-            const mgmtTotalRows = mgmt.criteriaList.length;
+            const mgmtTotalRows = getMgmtRowCount(mgmt);
             let mgmtCellRendered = false;
 
-            mgmt.criteriaList.forEach((cr) => {
-              const tr = document.createElement('tr');
-              tr.className = p.rowCls;
+            const isTwoLayer = Array.isArray(mgmt.subItems) && mgmt.subItems.length > 0;
 
-              if (!phaseCellRendered) {
-                const tdPhase = document.createElement('td');
-                tdPhase.className = p.cellCls;
-                tdPhase.rowSpan = phaseTotalRows;
-                tdPhase.innerHTML = `
-                  <div style="font-size:1.02rem; line-height:1.35; margin-bottom:10px;">${p.label.split('').join('<br>')}</div>
-                  <button class="btn btn-primary btn-xs" onclick="addFlow('${p.key}')" title="在${p.label}新增施工工項">＋工項</button>
-                `;
-                bindPhaseDropTarget(tdPhase, p.key, 'smart');
-                tr.appendChild(tdPhase);
-                phaseCellRendered = true;
-              }
+            // 將單層或兩層統一轉成待渲染的「子單元」陣列
+            const subUnits = isTwoLayer
+              ? mgmt.subItems.map(sub => ({
+                  subId: sub.id,
+                  name: sub.name,
+                  isStopPoint: !!sub.isStopPoint,
+                  criteriaList: sub.criteriaList
+                }))
+              : [{
+                  subId: null,
+                  name: mgmt.name,
+                  isStopPoint: !!mgmt.isStopPoint,
+                  criteriaList: mgmt.criteriaList
+                }];
 
-              if (!flowCellRendered) {
-                const tdFlow = document.createElement('td');
-                tdFlow.className = 'flow-cell';
-                tdFlow.rowSpan = flowTotalRows;
-                tdFlow.dataset.flowId = flow.id;
+            subUnits.forEach((unit) => {
+              const unitRows = unit.criteriaList.length;
+              let unitCellRendered = false;
 
-                tdFlow.innerHTML = `
-                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-                    <span class="drag-handle" title="按住上下拖曳此施工工項順序">☰ 拖曳工項</span>
-                    <button class="btn-danger-ghost" onclick="deleteFlow('${flow.id}')" title="刪除此施工工項">✕</button>
-                  </div>
-                  <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
-                    ${flow.isSafetyPoint ? '<span style="color:#CC0000;font-weight:bold;font-size:1rem;margin-top:4px;">※</span>' : ''}
-                    <textarea id="inp_flow_${flow.id}" rows="2" class="cell-input ${!flow.flowName.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="施工工項名稱" oninput="onFlowNameInput('${flow.id}', this.value)">${escapeHtml(flow.flowName)}</textarea>
-                  </div>
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap;">
+              unit.criteriaList.forEach((cr) => {
+                const tr = document.createElement('tr');
+                tr.className = p.rowCls;
+
+                // 1. 階段欄
+                if (!phaseCellRendered) {
+                  const tdPhase = document.createElement('td');
+                  tdPhase.className = p.cellCls;
+                  tdPhase.rowSpan = phaseTotalRows;
+                  tdPhase.innerHTML = `
+                    <div style="font-size:1.02rem; line-height:1.35; margin-bottom:10px;">${p.label.split('').join('<br>')}</div>
+                    <button class="btn btn-primary btn-xs" onclick="addFlow('${p.key}')" title="在${p.label}新增施工工項">＋工項</button>
+                  `;
+                  bindPhaseDropTarget(tdPhase, p.key, 'smart');
+                  tr.appendChild(tdPhase);
+                  phaseCellRendered = true;
+                }
+
+                // 2. 第二層：施工工項（按鈕統一：左側 ☰ 拖曳 + ▲/▼；右側 + 管理項目 + ✕）
+                if (!flowCellRendered) {
+                  const tdFlow = document.createElement('td');
+                  tdFlow.className = 'flow-cell';
+                  tdFlow.rowSpan = flowTotalRows;
+                  tdFlow.dataset.flowId = flow.id;
+
+                  tdFlow.innerHTML = `
+                    <div class="cell-toolbar">
+                      <div class="cell-toolbar-left">
+                        <span class="drag-handle" title="按住上下拖曳此施工工項">☰ 拖曳</span>
+                        <button type="button" class="btn-tri" onclick="promoteFlow('${flow.id}')" title="升階">▲</button>
+                        <button type="button" class="btn-tri" onclick="demoteFlow('${flow.id}')" title="降階">▼</button>
+                      </div>
+                      <div class="cell-toolbar-right">
+                        <button type="button" class="btn btn-outline btn-xs" onclick="addMgmtItem('${flow.id}')" title="在此工項新增管理項目(A)">＋管理項目</button>
+                        <button type="button" class="btn-danger-ghost" onclick="deleteFlow('${flow.id}')" title="刪除此施工工項">✕</button>
+                      </div>
+                    </div>
+                    <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
+                      ${flow.isSafetyPoint ? '<span style="color:#CC0000;font-weight:bold;font-size:1rem;margin-top:4px;">※</span>' : ''}
+                      <textarea id="inp_flow_${flow.id}" rows="2" class="cell-input ${!flow.flowName.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="施工工項名稱" oninput="onFlowNameInput('${flow.id}', this.value)">${escapeHtml(flow.flowName)}</textarea>
+                    </div>
                     <label style="cursor:pointer; font-size:0.78rem; font-weight:700; color:#b91c1c; display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.9); padding:2px 6px; border-radius:4px; border:1px solid #fca5a5;">
                       <input type="checkbox" ${flow.isSafetyPoint ? 'checked' : ''} onchange="toggleFlowSafety('${flow.id}', this.checked)">
                       <span><b style="color:#CC0000;">※</b> 安衛點</span>
                     </label>
-                    <button class="btn btn-outline btn-xs" onclick="addMgmtItem('${flow.id}')" title="在此工項新增管理項目(A)">＋管理項目</button>
+                  `;
+
+                  bindDragEvents(tdFlow, 'flow', flow.id, null, null);
+                  tr.appendChild(tdFlow);
+                  flowCellRendered = true;
+                }
+
+                // 3 & 4. 管理項目(A)：一層時 colspan="2"；兩層時分為左欄（主項目）與右欄（子項目）
+                if (!isTwoLayer) {
+                  if (!mgmtCellRendered) {
+                    const tdMgmt = document.createElement('td');
+                    tdMgmt.className = groupColorCls;
+                    tdMgmt.colSpan = 2;
+                    tdMgmt.rowSpan = mgmtTotalRows;
+                    tdMgmt.dataset.flowId = flow.id;
+                    tdMgmt.dataset.mgmtId = mgmt.id;
+
+                    tdMgmt.innerHTML = `
+                      <div class="cell-toolbar">
+                        <div class="cell-toolbar-left">
+                          <span class="drag-handle" title="按住拖曳此管理項目">☰ 拖曳</span>
+                          <button type="button" class="btn-tri" onclick="promoteMgmtOrSub('${flow.id}','${mgmt.id}',null)" title="升階">▲</button>
+                          <button type="button" class="btn-tri" onclick="demoteMgmt('${flow.id}','${mgmt.id}')" title="降階">▼</button>
+                        </div>
+                        <div class="cell-toolbar-right">
+                          <button type="button" class="btn btn-outline btn-xs" onclick="addCriteria('${flow.id}','${mgmt.id}',null)" title="新增一列抽查標準(B)">＋標準列</button>
+                          <button type="button" class="btn-danger-ghost" onclick="deleteMgmtItem('${flow.id}','${mgmt.id}')" title="刪除此管理項目">✕</button>
+                        </div>
+                      </div>
+                      <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
+                        ${mgmt.isStopPoint ? '<span style="color:#0033CC;font-weight:bold;font-size:1rem;margin-top:4px;">★</span>' : ''}
+                        <textarea id="inp_mgmt_${mgmt.id}" rows="2" class="cell-input ${!mgmt.name.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="管理項目(A)" oninput="onMgmtNameInput('${flow.id}','${mgmt.id}',null, this.value)">${escapeHtml(mgmt.name)}</textarea>
+                      </div>
+                      <label style="cursor:pointer; font-size:0.78rem; font-weight:700; color:#1e40af; display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.88); padding:2px 7px; border-radius:4px; border:1px solid #93c5fd;">
+                        <input type="checkbox" ${mgmt.isStopPoint ? 'checked' : ''} onchange="toggleMgmtStopPoint('${flow.id}','${mgmt.id}',null, this.checked)">
+                        <span><b style="color:#0033CC;">★</b> 檢驗停留點</span>
+                      </label>
+                    `;
+
+                    bindDragEvents(tdMgmt, 'mgmt', flow.id, mgmt.id, null);
+                    tr.appendChild(tdMgmt);
+                    mgmtCellRendered = true;
+                  }
+                } else {
+                  // 兩層管理項目：主項目欄
+                  if (!mgmtCellRendered) {
+                    const tdParent = document.createElement('td');
+                    tdParent.className = groupColorCls;
+                    tdParent.rowSpan = mgmtTotalRows;
+                    tdParent.dataset.flowId = flow.id;
+                    tdParent.dataset.mgmtId = mgmt.id;
+
+                    tdParent.innerHTML = `
+                      <div class="cell-toolbar">
+                        <div class="cell-toolbar-left">
+                          <span class="drag-handle" title="按住拖曳整個主管理項目">☰ 拖曳</span>
+                          <button type="button" class="btn-tri" onclick="promoteMgmtOrSub('${flow.id}','${mgmt.id}',null)" title="升階">▲</button>
+                          <button type="button" class="btn-tri" onclick="demoteMgmt('${flow.id}','${mgmt.id}')" title="降階">▼</button>
+                        </div>
+                        <div class="cell-toolbar-right">
+                          <button type="button" class="btn btn-outline btn-xs" onclick="addSubMgmtItem('${flow.id}','${mgmt.id}')" title="新增子管理項目">＋子項</button>
+                          <button type="button" class="btn-danger-ghost" onclick="deleteMgmtItem('${flow.id}','${mgmt.id}')" title="刪除此主項目">✕</button>
+                        </div>
+                      </div>
+                      <span class="sub-level-badge">主項目</span>
+                      <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
+                        ${mgmt.isStopPoint ? '<span style="color:#0033CC;font-weight:bold;font-size:1rem;margin-top:4px;">★</span>' : ''}
+                        <textarea id="inp_mgmt_${mgmt.id}" rows="2" class="cell-input ${!mgmt.name.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="主管理項目" oninput="onMgmtNameInput('${flow.id}','${mgmt.id}',null, this.value)">${escapeHtml(mgmt.name)}</textarea>
+                      </div>
+                      <label style="cursor:pointer; font-size:0.75rem; font-weight:700; color:#1e40af; display:inline-flex; align-items:center; gap:3px; background:rgba(255,255,255,0.88); padding:2px 5px; border-radius:4px; border:1px solid #93c5fd;">
+                        <input type="checkbox" ${mgmt.isStopPoint ? 'checked' : ''} onchange="toggleMgmtStopPoint('${flow.id}','${mgmt.id}',null, this.checked)">
+                        <span><b style="color:#0033CC;">★</b> 停留點</span>
+                      </label>
+                    `;
+
+                    bindDragEvents(tdParent, 'mgmt', flow.id, mgmt.id, null);
+                    tr.appendChild(tdParent);
+                    mgmtCellRendered = true;
+                  }
+
+                  // 兩層管理項目：第二層子項目欄
+                  if (!unitCellRendered) {
+                    const tdSub = document.createElement('td');
+                    tdSub.className = `${groupColorCls} mgmt-sub-cell`;
+                    tdSub.rowSpan = unitRows;
+                    tdSub.dataset.flowId = flow.id;
+                    tdSub.dataset.mgmtId = mgmt.id;
+                    tdSub.dataset.subId = unit.subId;
+
+                    tdSub.innerHTML = `
+                      <div class="cell-toolbar">
+                        <div class="cell-toolbar-left">
+                          <span class="drag-handle" title="按住拖曳此子項目">☰ 拖曳</span>
+                          <button type="button" class="btn-tri" onclick="promoteMgmtOrSub('${flow.id}','${mgmt.id}','${unit.subId}')" title="升階">▲</button>
+                        </div>
+                        <div class="cell-toolbar-right">
+                          <button type="button" class="btn btn-outline btn-xs" onclick="addCriteria('${flow.id}','${mgmt.id}','${unit.subId}')" title="新增一列抽查標準(B)">＋標準列</button>
+                          <button type="button" class="btn-danger-ghost" onclick="deleteSubMgmtItem('${flow.id}','${mgmt.id}','${unit.subId}')" title="刪除此子項目">✕</button>
+                        </div>
+                      </div>
+                      <span class="sub-level-badge">子項目</span>
+                      <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
+                        ${unit.isStopPoint ? '<span style="color:#0033CC;font-weight:bold;font-size:1rem;margin-top:4px;">★</span>' : ''}
+                        <textarea id="inp_sub_${unit.subId}" rows="2" class="cell-input ${!unit.name.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="子管理項目" oninput="onMgmtNameInput('${flow.id}','${mgmt.id}','${unit.subId}', this.value)">${escapeHtml(unit.name)}</textarea>
+                      </div>
+                      <label style="cursor:pointer; font-size:0.75rem; font-weight:700; color:#1e40af; display:inline-flex; align-items:center; gap:3px; background:rgba(255,255,255,0.88); padding:2px 5px; border-radius:4px; border:1px solid #93c5fd;">
+                        <input type="checkbox" ${unit.isStopPoint ? 'checked' : ''} onchange="toggleMgmtStopPoint('${flow.id}','${mgmt.id}','${unit.subId}', this.checked)">
+                        <span><b style="color:#0033CC;">★</b> 停留點</span>
+                      </label>
+                    `;
+
+                    bindDragEvents(tdSub, 'submgmt', flow.id, mgmt.id, unit.subId);
+                    tr.appendChild(tdSub);
+                    unitCellRendered = true;
+                  }
+                }
+
+                const effectiveStopPoint = Boolean(mgmt.isStopPoint || unit.isStopPoint);
+                const isFreqInvalid = (!cr.freq.trim()) || (effectiveStopPoint && cr.freq.includes('不定期'));
+                const isStdInvalid = !cr.std.trim();
+                const subArg = unit.subId ? `'${unit.subId}'` : 'null';
+
+                // 5. 抽查標準 (B)
+                const tdStd = document.createElement('td');
+                tdStd.className = groupColorCls;
+                tdStd.innerHTML = `<textarea id="inp_std_${cr.id}" rows="${cr.std.includes('\n') ? 4 : 2}" class="cell-input ${isStdInvalid ? 'input-error' : ''}" placeholder="輸入抽查標準(B)" oninput="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','std',this.value)">${escapeHtml(cr.std)}</textarea>`;
+                tr.appendChild(tdStd);
+
+                // 6. 抽查時機
+                const tdTiming = document.createElement('td');
+                tdTiming.className = groupColorCls;
+                tdTiming.style.textAlign = 'center';
+                tdTiming.style.verticalAlign = 'middle';
+                tdTiming.style.fontWeight = '700';
+                tdTiming.style.color = '#1e293b';
+                tdTiming.textContent = p.label;
+                tr.appendChild(tdTiming);
+
+                // 7. 抽查方法
+                const tdMethod = document.createElement('td');
+                tdMethod.className = groupColorCls;
+                tdMethod.innerHTML = `<textarea rows="2" class="cell-input" style="text-align:center;" placeholder="如：目視" oninput="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','method',this.value)">${escapeHtml(cr.method)}</textarea>`;
+                tr.appendChild(tdMethod);
+
+                // 8. 抽查頻率
+                const tdFreq = document.createElement('td');
+                tdFreq.className = groupColorCls;
+                tdFreq.innerHTML = `
+                  <textarea id="inp_freq_${cr.id}" rows="2" class="cell-input ${isFreqInvalid ? 'input-error' : ''}" style="text-align:center;" placeholder="如：每次" oninput="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','freq',this.value)">${escapeHtml(cr.freq)}</textarea>
+                  <span id="err_freq_${cr.id}" class="err-msg" style="display:${(effectiveStopPoint && cr.freq.includes('不定期')) ? 'inline-block' : 'none'};">⚠ 停留點禁填不定期</span>
+                `;
+                tr.appendChild(tdFreq);
+
+                // 9. 不符合之處置方法
+                const tdAction = document.createElement('td');
+                tdAction.className = groupColorCls;
+                tdAction.style.verticalAlign = 'middle';
+                tdAction.innerHTML = `
+                  <select class="cell-input" style="text-align:center; font-weight:700;" onchange="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','action',this.value)">
+                    <option value="不得施工" ${cr.action === '不得施工' ? 'selected' : ''}>不得施工</option>
+                    <option value="改正" ${cr.action === '改正' ? 'selected' : ''}>改正</option>
+                  </select>
+                `;
+                tr.appendChild(tdAction);
+
+                // 10. 管理紀錄
+                const tdRecord = document.createElement('td');
+                tdRecord.className = groupColorCls;
+                tdRecord.style.verticalAlign = 'middle';
+                tdRecord.innerHTML = `
+                  <div class="rec-compact-box">
+                    <textarea rows="2" class="cell-input" placeholder="${phaseMainFormChecked[p.key] ? '已帶入本施工抽查表（可另填其他表單，以 / 分隔）' : '其他表單 (如：核可文號)'}" oninput="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','customRecord',this.value)">${escapeHtml(cr.customRecord || '')}</textarea>
                   </div>
                 `;
+                tr.appendChild(tdRecord);
 
-                bindDragEvents(tdFlow, 'flow', flow.id, null);
-                tr.appendChild(tdFlow);
-                flowCellRendered = true;
-              }
+                // 11. 備註
+                const tdNote = document.createElement('td');
+                tdNote.className = groupColorCls;
+                tdNote.innerHTML = `<textarea rows="2" class="cell-input" placeholder="備註" oninput="onCriteriaInput('${flow.id}','${mgmt.id}',${subArg},'${cr.id}','note',this.value)">${escapeHtml(cr.note)}</textarea>`;
+                tr.appendChild(tdNote);
 
-              if (!mgmtCellRendered) {
-                const tdMgmt = document.createElement('td');
-                tdMgmt.className = groupColorCls;
-                tdMgmt.rowSpan = mgmtTotalRows;
-                tdMgmt.dataset.flowId = flow.id;
-                tdMgmt.dataset.mgmtId = mgmt.id;
+                // 12. 刪列
+                const tdOp = document.createElement('td');
+                tdOp.className = groupColorCls;
+                tdOp.style.textAlign = 'center';
+                tdOp.style.verticalAlign = 'middle';
+                tdOp.innerHTML = `<button class="btn-danger-ghost" onclick="deleteCriteria('${flow.id}','${mgmt.id}',${subArg},'${cr.id}')" title="刪除此列">✕</button>`;
+                tr.appendChild(tdOp);
 
-                tdMgmt.innerHTML = `
-                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-                    <span class="drag-handle" title="按住拖曳此管理項目（可跨工項或跨階段移動）">☰ 拖曳</span>
-                    <div style="display:flex; gap:4px;">
-                      <button class="btn btn-outline btn-xs" onclick="addCriteria('${flow.id}','${mgmt.id}')" title="新增一列抽查標準(B)">＋標準列</button>
-                      <button class="btn-danger-ghost" onclick="deleteMgmtItem('${flow.id}','${mgmt.id}')" title="刪除此管理項目">✕</button>
-                    </div>
-                  </div>
-                  <div style="display:flex; align-items:flex-start; gap:3px; margin-bottom:6px;">
-                    ${mgmt.isStopPoint ? '<span style="color:#0033CC;font-weight:bold;font-size:1rem;margin-top:4px;">★</span>' : ''}
-                    <textarea id="inp_mgmt_${mgmt.id}" rows="2" class="cell-input ${!mgmt.name.trim() ? 'input-error' : ''}" style="font-weight:700;" placeholder="管理項目(A)" oninput="onMgmtNameInput('${flow.id}','${mgmt.id}', this.value)">${escapeHtml(mgmt.name)}</textarea>
-                  </div>
-                  <label style="cursor:pointer; font-size:0.78rem; font-weight:700; color:#1e40af; display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,0.88); padding:2px 7px; border-radius:4px; border:1px solid #93c5fd;">
-                    <input type="checkbox" ${mgmt.isStopPoint ? 'checked' : ''} onchange="toggleMgmtStopPoint('${flow.id}','${mgmt.id}', this.checked)">
-                    <span><b style="color:#0033CC;">★</b> 檢驗停留點</span>
-                  </label>
-                `;
-
-                bindDragEvents(tdMgmt, 'mgmt', flow.id, mgmt.id);
-                tr.appendChild(tdMgmt);
-                mgmtCellRendered = true;
-              }
-
-              const isFreqInvalid = (!cr.freq.trim()) || (mgmt.isStopPoint && cr.freq.includes('不定期'));
-              const isStdInvalid = !cr.std.trim();
-
-              const tdStd = document.createElement('td');
-              tdStd.className = groupColorCls;
-              tdStd.innerHTML = `<textarea id="inp_std_${cr.id}" rows="${cr.std.includes('\n') ? 4 : 2}" class="cell-input ${isStdInvalid ? 'input-error' : ''}" placeholder="輸入抽查標準(B)" oninput="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','std',this.value)">${escapeHtml(cr.std)}</textarea>`;
-              tr.appendChild(tdStd);
-
-              const tdTiming = document.createElement('td');
-              tdTiming.className = groupColorCls;
-              tdTiming.style.textAlign = 'center';
-              tdTiming.style.verticalAlign = 'middle';
-              tdTiming.style.fontWeight = '700';
-              tdTiming.style.color = '#1e293b';
-              tdTiming.textContent = p.label;
-              tr.appendChild(tdTiming);
-
-              const tdMethod = document.createElement('td');
-              tdMethod.className = groupColorCls;
-              tdMethod.innerHTML = `<textarea rows="2" class="cell-input" style="text-align:center;" placeholder="如：目視" oninput="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','method',this.value)">${escapeHtml(cr.method)}</textarea>`;
-              tr.appendChild(tdMethod);
-
-              const tdFreq = document.createElement('td');
-              tdFreq.className = groupColorCls;
-              tdFreq.innerHTML = `
-                <textarea id="inp_freq_${cr.id}" rows="2" class="cell-input ${isFreqInvalid ? 'input-error' : ''}" style="text-align:center;" placeholder="如：每次" oninput="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','freq',this.value)">${escapeHtml(cr.freq)}</textarea>
-                <span id="err_freq_${cr.id}" class="err-msg" style="display:${(mgmt.isStopPoint && cr.freq.includes('不定期')) ? 'inline-block' : 'none'};">⚠ 停留點禁填不定期</span>
-              `;
-              tr.appendChild(tdFreq);
-
-              const tdAction = document.createElement('td');
-              tdAction.className = groupColorCls;
-              tdAction.style.verticalAlign = 'middle';
-              tdAction.innerHTML = `
-                <select class="cell-input" style="text-align:center; font-weight:700;" onchange="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','action',this.value)">
-                  <option value="不得施工" ${cr.action === '不得施工' ? 'selected' : ''}>不得施工</option>
-                  <option value="改正" ${cr.action === '改正' ? 'selected' : ''}>改正</option>
-                </select>
-              `;
-              tr.appendChild(tdAction);
-
-              const tdRecord = document.createElement('td');
-              tdRecord.className = groupColorCls;
-              tdRecord.style.verticalAlign = 'middle';
-              tdRecord.innerHTML = `
-                <div class="rec-compact-box">
-                  <textarea rows="2" class="cell-input" placeholder="${phaseMainFormChecked[p.key] ? '已帶入本施工抽查表（可另填其他表單，以 / 分隔）' : '其他表單 (如：壓實度試驗報告)'}" oninput="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','customRecord',this.value)">${escapeHtml(cr.customRecord || '')}</textarea>
-                </div>
-              `;
-              tr.appendChild(tdRecord);
-
-              const tdNote = document.createElement('td');
-              tdNote.className = groupColorCls;
-              tdNote.innerHTML = `<textarea rows="2" class="cell-input" placeholder="備註" oninput="onCriteriaInput('${flow.id}','${mgmt.id}','${cr.id}','note',this.value)">${escapeHtml(cr.note)}</textarea>`;
-              tr.appendChild(tdNote);
-
-              const tdOp = document.createElement('td');
-              tdOp.className = groupColorCls;
-              tdOp.style.textAlign = 'center';
-              tdOp.style.verticalAlign = 'middle';
-              tdOp.innerHTML = `<button class="btn-danger-ghost" onclick="deleteCriteria('${flow.id}','${mgmt.id}','${cr.id}')" title="刪除此列">✕</button>`;
-              tr.appendChild(tdOp);
-
-              tbody.appendChild(tr);
+                tbody.appendChild(tr);
+              });
             });
           });
         });
@@ -1475,38 +1861,50 @@
     saveStateToLocalStorage();
   }
 
-  function onMgmtNameInput(flowId, mgmtId, val) {
+  function onMgmtNameInput(flowId, mgmtId, subId, val) {
     const f = appData.find(x => x.id === flowId);
     if (!f) return;
     const m = f.mgmtItems.find(x => x.id === mgmtId);
     if (!m) return;
-    m.name = val;
-    const inp = document.getElementById('inp_mgmt_' + mgmtId);
-    if (inp) inp.classList.toggle('input-error', !val.trim());
+
+    if (subId) {
+      const s = m.subItems.find(x => x.id === subId);
+      if (!s) return;
+      s.name = val;
+      const inp = document.getElementById('inp_sub_' + subId);
+      if (inp) inp.classList.toggle('input-error', !val.trim());
+    } else {
+      m.name = val;
+      const inp = document.getElementById('inp_mgmt_' + mgmtId);
+      if (inp) inp.classList.toggle('input-error', !val.trim());
+    }
     validateAllData();
     renderStandardPreview();
     renderChecklistPreview();
     saveStateToLocalStorage();
   }
 
-  function onCriteriaInput(flowId, mgmtId, crId, field, val) {
+  function onCriteriaInput(flowId, mgmtId, subId, crId, field, val) {
     const f = appData.find(x => x.id === flowId);
     if (!f) return;
     const m = f.mgmtItems.find(x => x.id === mgmtId);
     if (!m) return;
-    const c = m.criteriaList.find(x => x.id === crId);
+    const targetHolder = subId ? m.subItems.find(s => s.id === subId) : m;
+    if (!targetHolder) return;
+    const c = targetHolder.criteriaList.find(x => x.id === crId);
     if (!c) return;
     c[field] = val;
 
+    const effectiveStop = Boolean(m.isStopPoint || (subId && targetHolder.isStopPoint));
     if (field === 'std') {
       const el = document.getElementById('inp_std_' + crId);
       if (el) el.classList.toggle('input-error', !val.trim());
     } else if (field === 'freq') {
       const el = document.getElementById('inp_freq_' + crId);
       const errSpan = document.getElementById('err_freq_' + crId);
-      const isBad = (!val.trim()) || (m.isStopPoint && val.includes('不定期'));
+      const isBad = (!val.trim()) || (effectiveStop && val.includes('不定期'));
       if (el) el.classList.toggle('input-error', isBad);
-      if (errSpan) errSpan.style.display = (m.isStopPoint && val.includes('不定期')) ? 'inline-block' : 'none';
+      if (errSpan) errSpan.style.display = (effectiveStop && val.includes('不定期')) ? 'inline-block' : 'none';
     }
     validateAllData();
     renderStandardPreview();
@@ -1521,12 +1919,17 @@
     refreshAllViews();
   }
 
-  function toggleMgmtStopPoint(flowId, mgmtId, checked) {
+  function toggleMgmtStopPoint(flowId, mgmtId, subId, checked) {
     const f = appData.find(x => x.id === flowId);
     if (!f) return;
     const m = f.mgmtItems.find(x => x.id === mgmtId);
     if (!m) return;
-    m.isStopPoint = checked;
+    if (subId) {
+      const s = m.subItems.find(x => x.id === subId);
+      if (s) s.isStopPoint = checked;
+    } else {
+      m.isStopPoint = checked;
+    }
     refreshAllViews();
   }
 
@@ -1537,9 +1940,8 @@
     const moved = appData.splice(fromIdx, 1)[0];
     moved.phase = targetPhaseKey;
     moved.mgmtItems.forEach(m => {
-      m.criteriaList.forEach(c => {
-        c.action = getDefaultActionByPhase(targetPhaseKey);
-      });
+      (m.criteriaList || []).forEach(c => { c.action = getDefaultActionByPhase(targetPhaseKey); });
+      (m.subItems || []).forEach(s => (s.criteriaList || []).forEach(c => { c.action = getDefaultActionByPhase(targetPhaseKey); }));
     });
 
     if (insertPosition === 'start') {
@@ -1584,9 +1986,8 @@
     const [movedMgmt] = srcFlow.mgmtItems.splice(srcMgmtIdx, 1);
 
     if (srcFlow.phase !== dstFlow.phase) {
-      movedMgmt.criteriaList.forEach(cr => {
-        cr.action = getDefaultActionByPhase(dstFlow.phase);
-      });
+      (movedMgmt.criteriaList || []).forEach(cr => { cr.action = getDefaultActionByPhase(dstFlow.phase); });
+      (movedMgmt.subItems || []).forEach(s => (s.criteriaList || []).forEach(cr => { cr.action = getDefaultActionByPhase(dstFlow.phase); }));
     }
 
     if (dstMgmtId) {
@@ -1605,6 +2006,51 @@
       ? `（已跨階段移至【${getPhaseLabel(dstFlow.phase)}】：${dstFlow.flowName}）`
       : `（已移至工項：${dstFlow.flowName}）`;
     showToast(`已將管理項目「${movedMgmt.name}」${crossStageMsg}`);
+  }
+
+  function moveSubMgmtItemToTarget(srcFlowId, srcMgmtId, srcSubId, dstFlowId, dstMgmtId, dstSubId = null, isBottom = true) {
+    const srcFlow = appData.find(f => String(f.id) === String(srcFlowId));
+    const dstFlow = appData.find(f => String(f.id) === String(dstFlowId));
+    if (!srcFlow || !dstFlow) return;
+    const srcMgmt = srcFlow.mgmtItems.find(m => String(m.id) === String(srcMgmtId));
+    const dstMgmt = dstFlow.mgmtItems.find(m => String(m.id) === String(dstMgmtId));
+    if (!srcMgmt || !dstMgmt) return;
+
+    const srcSubIdx = (srcMgmt.subItems || []).findIndex(s => String(s.id) === String(srcSubId));
+    if (srcSubIdx === -1) return;
+    if (srcMgmt.subItems.length <= 1) {
+      showToast('主項目至少需保留 1 個子項目（如需移出請按 ▲ 升階後再拖曳）！', true);
+      return;
+    }
+
+    const [movedSub] = srcMgmt.subItems.splice(srcSubIdx, 1);
+    if (srcFlow.phase !== dstFlow.phase) {
+      movedSub.criteriaList.forEach(cr => { cr.action = getDefaultActionByPhase(dstFlow.phase); });
+    }
+
+    if (Array.isArray(dstMgmt.subItems) && dstMgmt.subItems.length > 0) {
+      const dstSubIdx = dstSubId ? dstMgmt.subItems.findIndex(s => String(s.id) === String(dstSubId)) : -1;
+      if (dstSubIdx !== -1) {
+        dstMgmt.subItems.splice(isBottom ? dstSubIdx + 1 : dstSubIdx, 0, movedSub);
+      } else {
+        dstMgmt.subItems.push(movedSub);
+      }
+    } else {
+      // 目標原本是單層管理項目，自動轉為兩層
+      dstMgmt.subItems = [
+        {
+          id: 'sub_' + Date.now() + '_1',
+          name: dstMgmt.name,
+          isStopPoint: !!dstMgmt.isStopPoint,
+          criteriaList: dstMgmt.criteriaList
+        },
+        movedSub
+      ];
+      dstMgmt.criteriaList = [];
+    }
+
+    refreshAllViews();
+    showToast(`已將子項目「${movedSub.name}」移入「${dstMgmt.name}」！`);
   }
 
   function bindPhaseDropTarget(el, targetPhaseKey, mode) {
@@ -1635,15 +2081,7 @@
     });
   }
 
-  function bindPhaseEmptyDropEvents(trEl, targetPhaseKey) {
-    bindPhaseDropTarget(trEl, targetPhaseKey, 'end');
-  }
-
-  function bindPhaseHeaderDropEvents(tdPhaseEl, targetPhaseKey) {
-    bindPhaseDropTarget(tdPhaseEl, targetPhaseKey, 'end');
-  }
-
-  function bindDragEvents(cellEl, type, flowId, mgmtId) {
+  function bindDragEvents(cellEl, type, flowId, mgmtId, subId = null) {
     const handle = cellEl.querySelector('.drag-handle');
     if (handle) {
       handle.addEventListener('mousedown', () => cellEl.setAttribute('draggable', 'true'));
@@ -1653,14 +2091,15 @@
     cellEl.addEventListener('dragstart', (e) => {
       if (cellEl.getAttribute('draggable') !== 'true') { e.preventDefault(); return; }
       e.stopPropagation();
-      dragState = { type, flowId: String(flowId), mgmtId: mgmtId ? String(mgmtId) : null };
+      dragState = { type, flowId: String(flowId), mgmtId: mgmtId ? String(mgmtId) : null, subId: subId ? String(subId) : null };
       e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', String(mgmtId || flowId));
+      e.dataTransfer.setData('text/plain', String(subId || mgmtId || flowId));
     });
 
     cellEl.addEventListener('dragover', (e) => {
       if (!dragState.type) return;
       if (dragState.type === 'flow' && type !== 'flow') return;
+      if (dragState.type === 'submgmt' && type === 'flow') return;
       e.preventDefault();
       e.stopPropagation();
       const rect = cellEl.getBoundingClientRect();
@@ -1686,11 +2125,16 @@
         if (!toFlow) return;
         moveFlowToPhase(dragState.flowId, toFlow.phase, 'item', flowId, isBottom);
       } else if (dragState.type === 'mgmt') {
-        if (type === 'mgmt') {
+        if (type === 'mgmt' || type === 'submgmt') {
           if (dragState.flowId === String(flowId) && dragState.mgmtId === String(mgmtId)) return;
           moveMgmtItemToTarget(dragState.flowId, dragState.mgmtId, flowId, mgmtId, isBottom);
         } else if (type === 'flow') {
           moveMgmtItemToTarget(dragState.flowId, dragState.mgmtId, flowId, null, true);
+        }
+      } else if (dragState.type === 'submgmt') {
+        if (type === 'submgmt' || type === 'mgmt') {
+          if (dragState.subId === String(subId)) return;
+          moveSubMgmtItemToTarget(dragState.flowId, dragState.mgmtId, dragState.subId, flowId, mgmtId, subId, isBottom);
         }
       }
     });
@@ -1700,7 +2144,7 @@
       document.querySelectorAll('.drag-over-top, .drag-over-bottom, .drag-over-box').forEach(el => {
         el.classList.remove('drag-over-top', 'drag-over-bottom', 'drag-over-box');
       });
-      dragState = { type: null, flowId: null, mgmtId: null };
+      dragState = { type: null, flowId: null, mgmtId: null, subId: null };
     });
   }
 
@@ -1716,6 +2160,7 @@
           id: 'mg_' + uid,
           name: '新管理項目',
           isStopPoint: false,
+          subItems: [],
           criteriaList: [
             { id: 'cr_' + uid, std: '依設計圖說及規範辦理', method: '目視', freq: '每次', action: getDefaultActionByPhase(phaseKey), customRecord: '', note: '' }
           ]
@@ -1740,8 +2185,27 @@
       id: 'mg_' + uid,
       name: '新管理項目',
       isStopPoint: false,
+      subItems: [],
       criteriaList: [
         { id: 'cr_' + uid, std: '', method: '目視', freq: '每次', action: getDefaultActionByPhase(f.phase), customRecord: '', note: '' }
+      ]
+    });
+    refreshAllViews();
+  }
+
+  function addSubMgmtItem(flowId, mgmtId) {
+    const f = appData.find(x => String(x.id) === String(flowId));
+    if (!f) return;
+    const m = f.mgmtItems.find(x => String(x.id) === String(mgmtId));
+    if (!m) return;
+    const uid = Date.now();
+    if (!Array.isArray(m.subItems)) m.subItems = [];
+    m.subItems.push({
+      id: 'sub_' + uid,
+      name: '新子管理項目',
+      isStopPoint: false,
+      criteriaList: [
+        { id: 'cr_' + uid, std: '', method: '目視', freq: '不定期', action: getDefaultActionByPhase(f.phase), customRecord: '', note: '' }
       ]
     });
     refreshAllViews();
@@ -1755,13 +2219,28 @@
     refreshAllViews();
   }
 
-  function addCriteria(flowId, mgmtId) {
+  function deleteSubMgmtItem(flowId, mgmtId, subId) {
     const f = appData.find(x => String(x.id) === String(flowId));
     if (!f) return;
     const m = f.mgmtItems.find(x => String(x.id) === String(mgmtId));
     if (!m) return;
-    const lastCr = m.criteriaList[m.criteriaList.length - 1];
-    m.criteriaList.push({
+    if (m.subItems.length <= 1) {
+      alert('主項目至少需保留 1 個子項目（如需取消兩層請按 ▲ 升階）！');
+      return;
+    }
+    m.subItems = m.subItems.filter(s => String(s.id) !== String(subId));
+    refreshAllViews();
+  }
+
+  function addCriteria(flowId, mgmtId, subId) {
+    const f = appData.find(x => String(x.id) === String(flowId));
+    if (!f) return;
+    const m = f.mgmtItems.find(x => String(x.id) === String(mgmtId));
+    if (!m) return;
+    const targetHolder = subId ? m.subItems.find(s => String(s.id) === String(subId)) : m;
+    if (!targetHolder) return;
+    const lastCr = targetHolder.criteriaList[targetHolder.criteriaList.length - 1];
+    targetHolder.criteriaList.push({
       id: 'cr_' + Date.now(),
       std: '',
       method: lastCr ? lastCr.method : '目視',
@@ -1773,16 +2252,19 @@
     refreshAllViews();
   }
 
-  function deleteCriteria(flowId, mgmtId, crId) {
+  function deleteCriteria(flowId, mgmtId, subId, crId) {
     const f = appData.find(x => String(x.id) === String(flowId));
     if (!f) return;
     const m = f.mgmtItems.find(x => String(x.id) === String(mgmtId));
     if (!m) return;
-    if (m.criteriaList.length <= 1) {
-      deleteMgmtItem(flowId, mgmtId);
+    const targetHolder = subId ? m.subItems.find(s => String(s.id) === String(subId)) : m;
+    if (!targetHolder) return;
+    if (targetHolder.criteriaList.length <= 1) {
+      if (subId) deleteSubMgmtItem(flowId, mgmtId, subId);
+      else deleteMgmtItem(flowId, mgmtId);
       return;
     }
-    m.criteriaList = m.criteriaList.filter(c => String(c.id) !== String(crId));
+    targetHolder.criteriaList = targetHolder.criteriaList.filter(c => String(c.id) !== String(crId));
     refreshAllViews();
   }
 
@@ -1797,7 +2279,7 @@
     if (shouldSave) saveStateToLocalStorage();
   }
 
-  // ==================== 展平資料計算 Rowspan ====================
+  // ==================== 展平資料計算 Rowspan（支援一層與兩層管理項目） ====================
   function buildFlattenedRows() {
     const phaseOrder = ['pre', 'mid', 'post'];
     const flatRows = [];
@@ -1806,26 +2288,60 @@
       const flowsInPhase = appData.filter(f => f.phase === pKey);
       flowsInPhase.forEach(flow => {
         flow.mgmtItems.forEach(mgmt => {
-          mgmt.criteriaList.forEach(cr => {
-            flatRows.push({
-              phase: pKey,
-              phaseLabel: getPhaseLabel(pKey),
-              flowId: flow.id,
-              flowName: flow.flowName,
-              isSafetyPoint: flow.isSafetyPoint,
-              mgmtId: mgmt.id,
-              mgmtName: mgmt.name,
-              isStopPoint: mgmt.isStopPoint,
-              crId: cr.id,
-              std: cr.std,
-              method: cr.method,
-              freq: cr.freq,
-              action: cr.action,
-              record: composeRecordText(pKey, cr),
-              note: cr.note,
-              phaseSpan: 0, flowSpan: 0, mgmtSpan: 0, recordSpan: 0
+          const isTwoLayer = Array.isArray(mgmt.subItems) && mgmt.subItems.length > 0;
+          if (isTwoLayer) {
+            mgmt.subItems.forEach(sub => {
+              sub.criteriaList.forEach(cr => {
+                flatRows.push({
+                  phase: pKey,
+                  phaseLabel: getPhaseLabel(pKey),
+                  flowId: flow.id,
+                  flowName: flow.flowName,
+                  isSafetyPoint: flow.isSafetyPoint,
+                  mgmtId: mgmt.id,
+                  mgmtName: mgmt.name,
+                  isMgmtStopPoint: !!mgmt.isStopPoint,
+                  isTwoLayer: true,
+                  subId: sub.id,
+                  subName: sub.name,
+                  isSubStopPoint: !!sub.isStopPoint,
+                  crId: cr.id,
+                  std: cr.std,
+                  method: cr.method,
+                  freq: cr.freq,
+                  action: cr.action,
+                  record: composeRecordText(pKey, cr),
+                  note: cr.note,
+                  phaseSpan: 0, flowSpan: 0, mgmtSpan: 0, subSpan: 0, recordSpan: 0
+                });
+              });
             });
-          });
+          } else {
+            mgmt.criteriaList.forEach(cr => {
+              flatRows.push({
+                phase: pKey,
+                phaseLabel: getPhaseLabel(pKey),
+                flowId: flow.id,
+                flowName: flow.flowName,
+                isSafetyPoint: flow.isSafetyPoint,
+                mgmtId: mgmt.id,
+                mgmtName: mgmt.name,
+                isMgmtStopPoint: !!mgmt.isStopPoint,
+                isTwoLayer: false,
+                subId: null,
+                subName: '',
+                isSubStopPoint: false,
+                crId: cr.id,
+                std: cr.std,
+                method: cr.method,
+                freq: cr.freq,
+                action: cr.action,
+                record: composeRecordText(pKey, cr),
+                note: cr.note,
+                phaseSpan: 0, flowSpan: 0, mgmtSpan: 0, subSpan: 0, recordSpan: 0
+              });
+            });
+          }
         });
       });
     });
@@ -1846,6 +2362,16 @@
         for (let j = i + 1; j < flatRows.length && flatRows[j].mgmtId === flatRows[i].mgmtId; j++) span++;
         flatRows[i].mgmtSpan = span;
       }
+      if (flatRows[i].isTwoLayer) {
+        if (i === 0 || flatRows[i].subId !== flatRows[i - 1].subId) {
+          let span = 1;
+          for (let j = i + 1; j < flatRows.length && flatRows[j].subId === flatRows[i].subId; j++) span++;
+          flatRows[i].subSpan = span;
+        }
+      } else {
+        flatRows[i].subSpan = flatRows[i].mgmtSpan;
+      }
+
       const rec = (flatRows[i].record || '').trim();
       if (!rec) {
         flatRows[i].recordSpan = 1;
@@ -1960,16 +2486,19 @@
     return doc.body.innerHTML;
   }
 
+  // ==================== 抽查標準表 Word 輸出（支援管理項目一層/兩層） ====================
   function generateStandardTableHtml() {
     const stdTitle = document.getElementById('stdTitleInput').value.trim() || '（請填寫抽查標準表標題）';
     const flatRows = buildFlattenedRows();
 
+    // 11 欄結構：階段(1) + 工項(2) + 管理項目主(3) + 管理項目子(4) + 標準(5) + 時機(6) + 方法(7) + 頻率(8) + 處置(9) + 紀錄(10) + 備註(11)
     const colgroupHtml = `
       <colgroup>
         <col data-pct="3.0" data-cm="0.80" style="width:3.0%;">
         <col data-pct="10.5" data-cm="2.80" style="width:10.5%;">
-        <col data-pct="14.5" data-cm="3.87" style="width:14.5%;">
-        <col data-pct="25.5" data-cm="6.81" style="width:25.5%;">
+        <col data-pct="7.5" data-cm="2.00" style="width:7.5%;">
+        <col data-pct="7.5" data-cm="2.00" style="width:7.5%;">
+        <col data-pct="25.0" data-cm="6.68" style="width:25.0%;">
         <col data-pct="7.5" data-cm="2.00" style="width:7.5%;">
         <col data-pct="10.0" data-cm="2.67" style="width:10.0%;">
         <col data-pct="8.5" data-cm="2.27" style="width:8.5%;">
@@ -1989,9 +2518,20 @@
         const safetyPrefix = r.isSafetyPoint ? `<span style="color:#CC0000;font-weight:bold;">※</span>` : '';
         trs += `<td rowspan="${r.flowSpan}" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">${safetyPrefix}${colorizeSymbolsHtml(r.flowName)}</td>`;
       }
-      if (r.mgmtSpan > 0) {
-        const starPrefix = r.isStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
-        trs += `<td rowspan="${r.mgmtSpan}" style="font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+      if (!r.isTwoLayer) {
+        if (r.mgmtSpan > 0) {
+          const starPrefix = r.isMgmtStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          trs += `<td colspan="2" rowspan="${r.mgmtSpan}" style="font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+        }
+      } else {
+        if (r.mgmtSpan > 0) {
+          const starPrefix = r.isMgmtStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          trs += `<td rowspan="${r.mgmtSpan}" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+        }
+        if (r.subSpan > 0) {
+          const subStar = r.isSubStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          trs += `<td rowspan="${r.subSpan}" style="font-size:12pt; line-height:1.0;">${subStar}${colorizeSymbolsHtml(r.subName)}</td>`;
+        }
       }
       trs += `
         <td style="font-size:12pt; line-height:1.0;">${colorizeSymbolsHtml(r.std)}</td>
@@ -2016,7 +2556,7 @@
         <thead>
           <tr style="font-weight:bold; text-align:center; font-size:12pt; line-height:1.0;">
             <td colspan="2" align="center" style="font-size:12pt; line-height:1.0;">施工流程</td>
-            <td align="center" style="font-size:12pt; line-height:1.0;">管理項目(A)</td>
+            <td colspan="2" align="center" style="font-size:12pt; line-height:1.0;">管理項目(A)</td>
             <td align="center" style="font-size:12pt; line-height:1.0;">抽查標準(B)</td>
             <td align="center" style="font-size:12pt; line-height:1.0;">抽查<br/>時機</td>
             <td align="center" style="font-size:12pt; line-height:1.0;">抽查方法</td>
@@ -2041,6 +2581,7 @@
     if (paper) paper.innerHTML = generateStandardTableHtml();
   }
 
+  // ==================== 施工抽查表單 Word 輸出（支援管理項目一層/兩層） ====================
   function generateChecklistTableHtml() {
     const planHeader = document.getElementById('chkPlanHeader').value.trim();
     const showIsoCode = document.getElementById('chkShowIsoCode').checked;
@@ -2072,15 +2613,17 @@
       </div>
     `;
 
+    // 8 欄結構：階段(1) + 工項(2) + 管理項目主(3) + 管理項目子(4) + 抽查標準(5) + 實際情形(6) + 結果(7) + 備註簽名(8)
     const colgroupHtml = `
       <colgroup>
         <col data-pct="3.5" data-cm="0.61" style="width:3.5%;">
         <col data-pct="4.5" data-cm="0.78" style="width:4.5%;">
-        <col data-pct="15.0" data-cm="2.61" style="width:15.0%;">
-        <col data-pct="28.5" data-cm="4.96" style="width:28.5%;">
-        <col data-pct="25.0" data-cm="4.35" style="width:25.0%;">
+        <col data-pct="7.5" data-cm="1.30" style="width:7.5%;">
+        <col data-pct="8.5" data-cm="1.48" style="width:8.5%;">
+        <col data-pct="28.0" data-cm="4.87" style="width:28.0%;">
+        <col data-pct="24.5" data-cm="4.26" style="width:24.5%;">
         <col data-pct="7.0" data-cm="1.22" style="width:7.0%;">
-        <col data-pct="16.5" data-cm="2.87" style="width:16.5%;">
+        <col data-pct="16.5" data-cm="2.88" style="width:16.5%;">
       </colgroup>
     `;
 
@@ -2094,9 +2637,20 @@
         const safetyPrefix = r.isSafetyPoint ? `<span style="color:#CC0000;font-weight:bold;">※</span><br/>` : '';
         bodyTrs += `<td rowspan="${r.flowSpan}" align="center" style="text-align:center; padding:3px 2px; font-size:12pt; line-height:1.0;">${safetyPrefix}${colorizeSymbolsHtml(r.flowName).split('').join('<br/>')}</td>`;
       }
-      if (r.mgmtSpan > 0) {
-        const starPrefix = r.isStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
-        bodyTrs += `<td rowspan="${r.mgmtSpan}" style="font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+      if (!r.isTwoLayer) {
+        if (r.mgmtSpan > 0) {
+          const starPrefix = r.isMgmtStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          bodyTrs += `<td colspan="2" rowspan="${r.mgmtSpan}" style="font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+        }
+      } else {
+        if (r.mgmtSpan > 0) {
+          const starPrefix = r.isMgmtStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          bodyTrs += `<td rowspan="${r.mgmtSpan}" align="center" style="text-align:center; padding:3px 2px; font-size:12pt; line-height:1.0;">${starPrefix}${colorizeSymbolsHtml(r.mgmtName)}</td>`;
+        }
+        if (r.subSpan > 0) {
+          const subStar = r.isSubStopPoint ? `<span style="color:#0033CC;font-weight:bold;">★</span>` : '';
+          bodyTrs += `<td rowspan="${r.subSpan}" style="font-size:12pt; line-height:1.0;">${subStar}${colorizeSymbolsHtml(r.subName)}</td>`;
+        }
       }
       bodyTrs += `
         <td style="font-size:12pt; line-height:1.0;">${colorizeSymbolsHtml(r.std)}</td>
@@ -2114,7 +2668,7 @@
         : '（表01523-G01 一般施工安全衛生抽查紀錄表）';
       safetyBottomHtml = `
         <tr>
-          <td colspan="3" align="center" style="text-align:center; font-weight:bold; font-size:12pt; line-height:1.0;">
+          <td colspan="4" align="center" style="text-align:center; font-weight:bold; font-size:12pt; line-height:1.0;">
             <span style="color:#CC0000;font-weight:bold;">※</span>安全衛生查驗點
           </td>
           <td style="font-size:12pt; line-height:1.0;">
@@ -2135,7 +2689,7 @@
         <tr>
           <td rowspan="3" align="center" style="text-align:center; font-weight:bold; padding:3px 2px; font-size:12pt; line-height:1.0;">缺<br/>失<br/>複<br/>查<br/>結<br/>果</td>
           <td align="center" style="text-align:center; padding:3px 2px; font-size:12pt; line-height:1.0;">施<br/>工<br/>前</td>
-          <td colspan="5" style="font-size:12pt; line-height:1.0;">
+          <td colspan="6" style="font-size:12pt; line-height:1.0;">
             □已完成改善（檢附改善前中後照片）<br/>
             □未完成改善，填至<span style="color:#CC0000;">「不合格追蹤管制表第＿項」</span>進行追蹤改善<br/>
             複查日期：  年  月  日<br/>
@@ -2144,7 +2698,7 @@
         </tr>
         <tr>
           <td align="center" style="text-align:center; padding:3px 2px; font-size:12pt; line-height:1.0;">施<br/>工<br/>中</td>
-          <td colspan="5" style="font-size:12pt; line-height:1.0;">
+          <td colspan="6" style="font-size:12pt; line-height:1.0;">
             □已完成改善（檢附改善前中後照片）<br/>
             □未完成改善，填至<span style="color:#CC0000;">「不合格追蹤管制表第＿項」</span>進行追蹤改善<br/>
             複查日期：  年  月  日<br/>
@@ -2153,7 +2707,7 @@
         </tr>
         <tr>
           <td align="center" style="text-align:center; padding:3px 2px; font-size:12pt; line-height:1.0;">施<br/>工<br/>後</td>
-          <td colspan="5" style="font-size:12pt; line-height:1.0;">
+          <td colspan="6" style="font-size:12pt; line-height:1.0;">
             □已完成改善（檢附改善前中後照片）<br/>
             □未完成改善，填至<span style="color:#CC0000;">「不合格追蹤管制表第＿項」</span>進行追蹤改善<br/>
             複查日期：  年  月  日<br/>
@@ -2161,7 +2715,7 @@
           </td>
         </tr>
         <tr>
-          <td colspan="7" style="font-size:12pt; line-height:1.0; padding:5pt 6pt;">
+          <td colspan="8" style="font-size:12pt; line-height:1.0; padding:5pt 6pt;">
             <b>備註：</b><br/>
             1. 抽查標準及實際檢查情形應具體明確（例：磚砌完成後須不透光）或量化尺寸（例：磚縫 7mm~10mm）。<br/>
             2. 抽查結果合格者註明「○」，不合格者註明「╳」，如無需檢查之項目則打「／」。<br/>
@@ -2188,44 +2742,44 @@
       <table class="word-table word-table-thick" border="1" cellspacing="0" cellpadding="4" style="width:100%; border-collapse:collapse; font-family:'標楷體','DFKai-SB',serif; font-size:12pt; line-height:1.0; table-layout:fixed; mso-table-layout-alt:fixed;">
         ${colgroupHtml}
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">工程名稱</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">工程名稱</td>
           <td style="font-size:12pt; line-height:1.0;">${escapeHtml(projectName)}</td>
           <td style="font-weight:bold; text-align:center; font-size:12pt; line-height:1.0;">抽查編號</td>
           <td colspan="2" style="font-size:12pt; line-height:1.0;">&nbsp;</td>
         </tr>
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">分項工程名稱</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">分項工程名稱</td>
           <td colspan="4" style="font-size:12pt; line-height:1.0;">${escapeHtml(subProject)}</td>
         </tr>
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查位置</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查位置</td>
           <td style="font-size:12pt; line-height:1.0;">&nbsp;</td>
           <td style="font-weight:bold; text-align:center; font-size:12pt; line-height:1.0;">抽查日期</td>
           <td colspan="2" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">  年  月  日</td>
         </tr>
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查時機</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查時機</td>
           <td colspan="4" style="font-size:12pt; line-height:1.0;">
             □<span style="color:#0033CC;font-weight:bold;">★</span>檢驗停留點 （□<span style="color:#CC0000;font-weight:bold;">※</span>安衛查驗點）  □不定期抽查
           </td>
         </tr>
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">施工流程</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">施工流程</td>
           <td colspan="4" style="font-size:12pt; line-height:1.0;">□施工前  □施工中檢查  □施工完成檢查</td>
         </tr>
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查結果</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">抽查結果</td>
           <td colspan="4" style="font-size:12pt; line-height:1.0;">○抽查合格   ╳有缺失需改正   ／無此抽查項目</td>
         </tr>
         ${showProofRow ? `
         <tr>
-          <td colspan="3" style="font-weight:bold; font-size:12pt; line-height:1.0;">施工作業應提出證明文件記錄</td>
+          <td colspan="4" style="font-weight:bold; font-size:12pt; line-height:1.0;">施工作業應提出證明文件記錄</td>
           <td style="font-size:12pt; line-height:1.0;">${escapeHtml(proofDocText)}</td>
           <td colspan="3" style="font-size:12pt; line-height:1.0;">□齊全<br/>□不齊全</td>
         </tr>
         ` : ''}
         <tr style="font-weight:bold; text-align:center; font-size:12pt; line-height:1.0;">
-          <td colspan="3" rowspan="2" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">
+          <td colspan="4" rowspan="2" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">
             管理項目<br/>（<span style="color:#0033CC;">★</span>檢驗停留點／<br/><span style="color:#CC0000;">※</span>安衛查驗點）
           </td>
           <td rowspan="2" align="center" style="text-align:center; font-size:12pt; line-height:1.0;">抽查標準<br/>（定量定性）</td>
@@ -2263,7 +2817,7 @@
     return sortedFlows.map(f => ({
       id: f.id,
       text: f.flowName || '未命名工項',
-      isStopPoint: f.mgmtItems.some(m => m.isStopPoint),
+      isStopPoint: f.mgmtItems.some(m => m.isStopPoint || (m.subItems || []).some(s => s.isStopPoint)),
       isSafetyPoint: f.isSafetyPoint,
       phase: f.phase || 'mid'
     }));
@@ -3046,7 +3600,7 @@
     `;
   }
 
-  // ==================== 智慧貼上 Word 標準表 ====================
+  // ==================== 智慧貼上 Word 標準表（自動辨識一層或兩層管理項目） ====================
   function openPasteModal() {
     document.getElementById('pasteModal').style.display = 'flex';
     const area = document.getElementById('pasteEditableArea');
@@ -3069,10 +3623,13 @@
     let targetTable = tables[0];
     tables.forEach(t => { if (t.rows.length > targetTable.rows.length) targetTable = t; });
 
+    // 建立網格並記錄每格原始的 rowSpan / colSpan
     const matrix = [];
+    const spanMeta = [];
     for (let r = 0; r < targetTable.rows.length; r++) {
       const row = targetTable.rows[r];
       if (!matrix[r]) matrix[r] = [];
+      if (!spanMeta[r]) spanMeta[r] = [];
       let colIdx = 0;
       for (let c = 0; c < row.cells.length; c++) {
         while (matrix[r][colIdx] !== undefined) colIdx++;
@@ -3084,7 +3641,9 @@
         for (let rr = 0; rr < rSpan; rr++) {
           for (let cc = 0; cc < cSpan; cc++) {
             if (!matrix[r + rr]) matrix[r + rr] = [];
+            if (!spanMeta[r + rr]) spanMeta[r + rr] = [];
             matrix[r + rr][colIdx + cc] = rawText;
+            spanMeta[r + rr][colIdx + cc] = { rSpan, cSpan, isOrigin: (rr === 0 && cc === 0) };
           }
         }
         colIdx += cSpan;
@@ -3099,43 +3658,63 @@
       return false;
     };
 
-    const colMap = { phase: -1, flow: -1, mgmt: -1, std: -1, timing: -1, method: -1, freq: -1, action: -1, record: -1, note: -1 };
+    const colMap = { phase: -1, flow: -1, mgmt: -1, mgmtSub: -1, std: -1, timing: -1, method: -1, freq: -1, action: -1, record: -1, note: -1 };
     if (matrix.length > 0) {
-      matrix[0].forEach((hText, idx) => {
-        const cleanH = String(hText || '').replace(/\s+/g, '');
-        if (cleanH.includes('施工流程') && colMap.flow === -1) {
-          if (colMap.phase === -1) colMap.phase = idx;
-          else colMap.flow = idx;
+      const hRow = matrix[0];
+      const hMeta = spanMeta[0];
+      let c = 0;
+      while (c < hRow.length) {
+        const cleanH = String(hRow[c] || '').replace(/\s+/g, '');
+        const cSpan = (hMeta[c] && hMeta[c].cSpan) || 1;
+
+        if (cleanH.includes('施工流程')) {
+          colMap.phase = c;
+          if (cSpan >= 2) colMap.flow = c + 1;
         } else if (cleanH.includes('管理項目')) {
-          colMap.mgmt = idx;
+          colMap.mgmt = c;
+          if (cSpan >= 2) colMap.mgmtSub = c + 1;
         } else if (cleanH.includes('抽查標準') || cleanH.includes('檢查標準')) {
-          colMap.std = idx;
+          colMap.std = c;
         } else if (cleanH.includes('抽查時機') || cleanH.includes('檢查時機')) {
-          colMap.timing = idx;
+          colMap.timing = c;
         } else if (cleanH.includes('抽查方法') || cleanH.includes('檢查方法')) {
-          colMap.method = idx;
+          colMap.method = c;
         } else if (cleanH.includes('抽查頻率') || cleanH.includes('檢查頻率')) {
-          colMap.freq = idx;
+          colMap.freq = c;
         } else if (cleanH.includes('不符合')) {
-          colMap.action = idx;
+          colMap.action = c;
         } else if (cleanH.includes('管理紀錄')) {
-          colMap.record = idx;
+          colMap.record = c;
         } else if (cleanH.includes('備註')) {
-          colMap.note = idx;
+          colMap.note = c;
         }
-      });
+        c += cSpan;
+      }
     }
 
     const newAppData = [];
     const stripMarkers = (s) => String(s || '').replace(/[★※]/g, '').trim();
 
+    // 追蹤每個施工工項內最近一次出現的「第一層管理項目」，供空白沿用或兩層歸納使用
+    const lastMgmtByFlowKey = new Map();
+
     matrix.forEach((cols, idx) => {
       if (isHeaderRow(cols)) return;
+      const metaRow = spanMeta[idx] || [];
 
-      let phaseStr = '', flowStr = '', mgmtStr = '', stdStr = '', timingStr = '', methodStr = '目視', freqStr = '每次', actionStr = '', recStr = '', noteStr = '';
+      let phaseStr = '', flowStr = '', mgmtMainStr = '', mgmtSubStr = '', stdStr = '', timingStr = '', methodStr = '目視', freqStr = '每次', actionStr = '', recStr = '', noteStr = '';
+      let isExplicitTwoLayerCol = false;
 
       if (colMap.mgmt !== -1 && colMap.std !== -1) {
-        mgmtStr = cols[colMap.mgmt] || '';
+        mgmtMainStr = cols[colMap.mgmt] || '';
+        if (colMap.mgmtSub !== -1) {
+          const mMain = metaRow[colMap.mgmt];
+          // 若該列管理項目沒有橫跨 2 欄（cSpan === 1），代表是兩層結構（左主項目、右子項目）
+          if (mMain && mMain.cSpan === 1) {
+            isExplicitTwoLayerCol = true;
+            mgmtSubStr = cols[colMap.mgmtSub] || '';
+          }
+        }
         stdStr = cols[colMap.std] || '';
         timingStr = colMap.timing !== -1 ? (cols[colMap.timing] || '') : '';
         methodStr = colMap.method !== -1 ? (cols[colMap.method] || '目視') : '目視';
@@ -3155,7 +3734,7 @@
       } else if (cols.length >= 8) {
         phaseStr = cols[0] || '';
         flowStr = cols[1] || '';
-        mgmtStr = cols[2] || '';
+        mgmtMainStr = cols[2] || '';
         stdStr = cols[3] || '';
         timingStr = cols[4] || '';
         methodStr = cols[5] || '目視';
@@ -3167,13 +3746,21 @@
         return;
       }
 
+      // 若是標準表內嵌的子表格標頭列（例如「勾選 | 壓力P | 時間(分)」），併入上一筆標準說明
+      const cleanStdCheck = stdStr.replace(/\s+/g, '');
+      if (!mgmtMainStr.trim() && !mgmtSubStr.trim() && (cleanStdCheck.includes('壓力P') && cleanStdCheck.includes('時間'))) {
+        return;
+      }
+
       const rowAllText = cols.join(' ');
-      const hasStarAnywhere = rowAllText.includes('★');
+      const hasStarMain = mgmtMainStr.includes('★') || (!isExplicitTwoLayerCol && rowAllText.includes('★'));
+      const hasStarSub = isExplicitTwoLayerCol && mgmtSubStr.includes('★');
       const hasSafetyAnywhere = rowAllText.includes('※');
 
       phaseStr = stripMarkers(phaseStr);
       flowStr = stripMarkers(flowStr).replace(/\s+/g, ' ').trim();
-      mgmtStr = stripMarkers(mgmtStr);
+      mgmtMainStr = stripMarkers(mgmtMainStr).replace(/\s+/g, ' ').trim();
+      mgmtSubStr = stripMarkers(mgmtSubStr).replace(/\s+/g, ' ').trim();
       stdStr = stripMarkers(stdStr);
       methodStr = stripMarkers(methodStr).replace(/\s+/g, '');
       freqStr = stripMarkers(freqStr).replace(/\s+/g, '');
@@ -3187,15 +3774,10 @@
       else if (pCheck.includes('施工後') || pCheck.includes('完成')) phaseKey = 'post';
 
       if (!flowStr || flowStr === '施工前' || flowStr === '施工中' || flowStr === '施工後') {
-        flowStr = phaseKey === 'pre' ? '施工前準備工作' : (phaseKey === 'post' ? '清理及檢視' : '施工作業');
-      }
-      if (!mgmtStr) mgmtStr = '一般查驗項目';
-
-      let finalAction = actionStr;
-      if (finalAction !== '不得施工' && finalAction !== '改正') {
-        finalAction = getDefaultActionByPhase(phaseKey);
+        flowStr = phaseKey === 'pre' ? '施工前準備工作' : (phaseKey === 'post' ? '清理' : '施工作業');
       }
 
+      const flowKey = `${phaseKey}__${flowStr}`;
       const baseUid = Date.now() + idx * 10;
 
       let flowObj = newAppData.find(f => f.phase === phaseKey && f.flowName === flowStr);
@@ -3212,17 +3794,9 @@
         flowObj.isSafetyPoint = true;
       }
 
-      let mgmtObj = flowObj.mgmtItems.find(m => m.name === mgmtStr);
-      if (!mgmtObj) {
-        mgmtObj = {
-          id: 'mg_' + (baseUid + 1),
-          name: mgmtStr,
-          isStopPoint: hasStarAnywhere,
-          criteriaList: []
-        };
-        flowObj.mgmtItems.push(mgmtObj);
-      } else if (hasStarAnywhere) {
-        mgmtObj.isStopPoint = true;
+      let finalAction = actionStr;
+      if (finalAction !== '不得施工' && finalAction !== '改正') {
+        finalAction = getDefaultActionByPhase(phaseKey);
       }
 
       let customRec = recStr;
@@ -3230,7 +3804,7 @@
         customRec = '';
       }
 
-      mgmtObj.criteriaList.push({
+      const crObj = {
         id: 'cr_' + (baseUid + 2),
         std: stdStr,
         method: methodStr || '目視',
@@ -3238,7 +3812,130 @@
         action: finalAction,
         customRecord: customRec,
         note: noteStr
-      });
+      };
+
+      // 情況 A：偵測到明確的「主項目 + 子項目」兩欄結構（如 固結灌漿 -> 漿液配比/灌漿壓力/灌漿完成）
+      if (isExplicitTwoLayerCol && mgmtMainStr && mgmtSubStr && mgmtMainStr !== mgmtSubStr) {
+        let mgmtObj = flowObj.mgmtItems.find(m => m.name === mgmtMainStr);
+        if (!mgmtObj) {
+          mgmtObj = {
+            id: 'mg_' + (baseUid + 1),
+            name: mgmtMainStr,
+            isStopPoint: hasStarMain,
+            criteriaList: [],
+            subItems: []
+          };
+          flowObj.mgmtItems.push(mgmtObj);
+        } else if (hasStarMain) {
+          mgmtObj.isStopPoint = true;
+        }
+        lastMgmtByFlowKey.set(flowKey, mgmtObj);
+
+        // 若原本 mgmtObj 是單層，轉為兩層
+        if ((!mgmtObj.subItems || mgmtObj.subItems.length === 0) && mgmtObj.criteriaList.length > 0) {
+          mgmtObj.subItems = [{
+            id: 'sub_' + baseUid + '_0',
+            name: mgmtObj.name,
+            isStopPoint: mgmtObj.isStopPoint,
+            criteriaList: mgmtObj.criteriaList
+          }];
+          mgmtObj.criteriaList = [];
+        }
+
+        let subObj = mgmtObj.subItems.find(s => s.name === mgmtSubStr);
+        if (!subObj) {
+          subObj = {
+            id: 'sub_' + (baseUid + 3),
+            name: mgmtSubStr,
+            isStopPoint: hasStarSub,
+            criteriaList: []
+          };
+          mgmtObj.subItems.push(subObj);
+        } else if (hasStarSub) {
+          subObj.isStopPoint = true;
+        }
+        subObj.criteriaList.push(crObj);
+        return;
+      }
+
+      // 情況 B：單欄管理項目，但出現「主項目」空白沿用上一格，或含有「主項目 - 子項目 / 主項目：子項目」格式
+      let effectiveMgmtName = mgmtMainStr;
+      if (!effectiveMgmtName && lastMgmtByFlowKey.has(flowKey)) {
+        // 管理項目(A)空白 -> 沿用同工項上一格管理項目
+        const prevMgmt = lastMgmtByFlowKey.get(flowKey);
+        if (prevMgmt.subItems && prevMgmt.subItems.length > 0) {
+          prevMgmt.subItems[prevMgmt.subItems.length - 1].criteriaList.push(crObj);
+        } else {
+          prevMgmt.criteriaList.push(crObj);
+        }
+        return;
+      }
+
+      if (!effectiveMgmtName) effectiveMgmtName = '一般查驗項目';
+
+      // 若名稱帶有「主項目：子項目」或「主項目-子項目」明顯主副結構，自動歸納為兩層
+      const subSepMatch = effectiveMgmtName.match(/^([^：:\-－]+)[：:\-－](.+)$/);
+      if (subSepMatch && subSepMatch[1].trim().length <= 8 && subSepMatch[2].trim().length >= 2) {
+        const parentTitle = subSepMatch[1].trim();
+        const childTitle = subSepMatch[2].trim();
+        let mgmtObj = flowObj.mgmtItems.find(m => m.name === parentTitle);
+        if (!mgmtObj) {
+          mgmtObj = {
+            id: 'mg_' + (baseUid + 1),
+            name: parentTitle,
+            isStopPoint: false,
+            criteriaList: [],
+            subItems: []
+          };
+          flowObj.mgmtItems.push(mgmtObj);
+        }
+        lastMgmtByFlowKey.set(flowKey, mgmtObj);
+
+        if ((!mgmtObj.subItems || mgmtObj.subItems.length === 0) && mgmtObj.criteriaList.length > 0) {
+          mgmtObj.subItems = [{
+            id: 'sub_' + baseUid + '_0',
+            name: mgmtObj.name,
+            isStopPoint: mgmtObj.isStopPoint,
+            criteriaList: mgmtObj.criteriaList
+          }];
+          mgmtObj.criteriaList = [];
+        }
+
+        let subObj = mgmtObj.subItems.find(s => s.name === childTitle);
+        if (!subObj) {
+          subObj = {
+            id: 'sub_' + (baseUid + 3),
+            name: childTitle,
+            isStopPoint: hasStarMain,
+            criteriaList: []
+          };
+          mgmtObj.subItems.push(subObj);
+        }
+        subObj.criteriaList.push(crObj);
+        return;
+      }
+
+      // 一般單層管理項目
+      let mgmtObj = flowObj.mgmtItems.find(m => m.name === effectiveMgmtName);
+      if (!mgmtObj) {
+        mgmtObj = {
+          id: 'mg_' + (baseUid + 1),
+          name: effectiveMgmtName,
+          isStopPoint: hasStarMain,
+          criteriaList: [],
+          subItems: []
+        };
+        flowObj.mgmtItems.push(mgmtObj);
+      } else if (hasStarMain) {
+        mgmtObj.isStopPoint = true;
+      }
+      lastMgmtByFlowKey.set(flowKey, mgmtObj);
+
+      if (mgmtObj.subItems && mgmtObj.subItems.length > 0) {
+        mgmtObj.subItems[mgmtObj.subItems.length - 1].criteriaList.push(crObj);
+      } else {
+        mgmtObj.criteriaList.push(crObj);
+      }
     });
 
     if (newAppData.length === 0) {
@@ -3257,7 +3954,7 @@
 
     closePasteModal();
     refreshAllViews(true);
-    showToast(`🎉 成功匯入 ${newAppData.length} 個工項！已保留安衛表單索引與勾選並刷新全站！`);
+    showToast(`🎉 成功匯入 ${newAppData.length} 個工項！已自動辨識管理項目層級並刷新全站！`);
   }
 
   // ==================== 複製與下載 Word (.doc) ====================
